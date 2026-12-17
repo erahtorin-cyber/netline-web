@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETLINE — веб-студия в Ставрополе | Разработка сайтов под ключ</title>
+<meta name="description" content="Разрабатываю сайты, которые приносят заявки: лендинги, корпоративные сайты, интернет-магазины. Ставрополь. Срок от 5 дней.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F4F7; --card:#FFFFFF; --ink:#0E0E14; --ink2:#5B5B6B; --line:#E6E6EE;
+  --acc:#5B4DFF; --acc2:#8B5CF6; --lime:#C8F04B;
+  --r:22px; --shadow:0 20px 60px rgba(20,20,50,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+body.no-cursor{cursor:auto}
+h1,h2,h3,.disp{font-family:'Unbounded',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+::selection{background:var(--acc);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;position:relative}
+
+/* ---------- preloader ---------- */
+#preloader{position:fixed;inset:0;background:#0E0E14;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader .pl-name{font-family:'Unbounded';color:#fff;font-size:clamp(24px,4vw,40px);font-weight:800}
+#preloader .pl-name span{color:var(--lime)}
+#preloader .pl-bar{width:min(320px,70vw);height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#preloader .pl-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--lime));transition:width .2s}
+#preloader .pl-num{color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.2em;font-weight:600}
+
+/* ---------- custom cursor ---------- */
+#cursorDot{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--acc);pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:opacity .3s}
+#cursorRing{position:fixed;width:34px;height:34px;border:1.5px solid rgba(91,77,255,.55);border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .3s}
+@media (hover:none){#cursorDot,#cursorRing{display:none}}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s}
+header .h-in{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+header.scrolled{background:rgba(244,244,247,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Unbounded';font-weight:800;font-size:20px}
+.logo span{color:var(--acc)}
+nav.desktop{display:flex;gap:30px;font-weight:600;font-size:14px}
+nav.desktop a{position:relative;padding:4px 0}
+nav.desktop a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--acc);transition:.3s;border-radius:2px}
+nav.desktop a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:14px 26px;border-radius:100px;border:none;cursor:pointer;transition:.3s;font-family:inherit}
+.btn:hover{background:var(--acc);transform:translateY(-2px);box-shadow:0 12px 30px rgba(91,77,255,.35)}
+.btn.acc{background:var(--acc)}
+.btn.acc:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+#burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+#burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+#mobileMenu{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px;opacity:0;visibility:hidden;transition:.35s}
+#mobileMenu.open{opacity:1;visibility:visible}
+#mobileMenu a{font-family:'Unbounded';font-size:24px;font-weight:600}
+@media(max-width:900px){nav.desktop{display:none}.btn.order-btn{display:none}#burger{display:flex}}
+
+/* ---------- hero ---------- */
+#hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 80px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.blob1{width:560px;height:560px;background:radial-gradient(circle,rgba(139,92,246,.55),transparent 70%);top:-160px;right:6%;animation:float1 11s ease-in-out infinite}
+.blob2{width:480px;height:480px;background:radial-gradient(circle,rgba(200,240,75,.5),transparent 70%);bottom:-120px;left:-140px;animation:float1 14s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,50px)}}
+#hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:9px 18px;border-radius:100px;font-weight:700;font-size:13px;box-shadow:0 6px 20px rgba(20,20,50,.06)}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,240,75,.3);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(200,240,75,0)}}
+#hero h1{font-size:clamp(38px,5.2vw,68px);line-height:1.06;margin:26px 0 22px}
+#hero h1 .grad{background:linear-gradient(100deg,var(--acc),var(--acc2) 60%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hero p.lead{font-size:19px;color:var(--ink2);max-width:520px;line-height:1.65;margin-bottom:34px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:0;margin-top:56px;border-top:1px solid var(--line);padding-top:28px}
+.hstat{flex:1;min-width:120px}
+.hstat b{font-family:'Unbounded';font-size:clamp(26px,3vw,38px);display:block;line-height:1}
+.hstat small{color:var(--ink2);font-size:13px;font-weight:600;display:block;margin-top:8px;line-height:1.4}
+.hstat+.hstat{border-left:1px solid var(--line);padding-left:26px}
+#sceneWrap{height:560px;position:relative}
+#scene3d{width:100%;height:100%;display:block}
+.scene-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--ink2);font-size:12px;letter-spacing:.25em;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint::after{content:'';width:1.5px;height:34px;background:linear-gradient(var(--acc),transparent);animation:drop 1.6s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:1000px){#hero .grid{grid-template-columns:1fr}#sceneWrap{height:380px;order:-1}.hero-stats{flex-wrap:wrap;gap:20px}.hstat{min-width:40%}.hstat+.hstat{border-left:none;padding-left:0}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);margin:0 -20px}
+.marquee .track{display:flex;gap:44px;white-space:nowrap;animation:mq 26s linear infinite;width:max-content}
+.marquee span{font-family:'Unbounded';font-size:17px;font-weight:600;display:flex;align-items:center;gap:44px}
+.marquee span::after{content:'✦';color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- section head ---------- */
+.sec-head{margin-bottom:64px}
+.sec-head .kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:12px;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+.sec-head .kicker::before{content:'';width:26px;height:2px;background:var(--acc);border-radius:2px}
+.sec-head h2{font-size:clamp(30px,4vw,50px);margin-top:18px;line-height:1.12}
+.sec-head p{color:var(--ink2);max-width:560px;margin-top:16px;line-height:1.65;font-size:16.5px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ---------- bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;transition:.35s;position:relative;overflow:hidden}
+.bcard:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.bcard .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:linear-gradient(135deg,rgba(91,77,255,.12),rgba(139,92,246,.12));color:var(--acc)}
+.bcard .ic svg,.step-body .who i svg,.c-info .row .ic svg,.scene-fallback svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.step-body .who i svg{width:19px;height:19px}
+.c-info .row .ic svg{width:23px;height:23px}
+.bcard h3{font-size:19px;margin-bottom:12px}
+.bcard p{color:var(--ink2);line-height:1.6;font-size:15px}
+.b3{grid-column:span 3}.b4{grid-column:span 4}.b6{grid-column:span 6}.b8{grid-column:span 8}.b12{grid-column:span 12}
+.bcard.big{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:none}
+.bcard.big p{color:rgba(255,255,255,.85)}
+.bcard.big .ic{background:rgba(255,255,255,.15)}
+.bcard.lime{background:var(--lime);border:none}
+@media(max-width:1000px){.b3{grid-column:span 6}.b4{grid-column:span 6}.b6{grid-column:span 12}.b8{grid-column:span 12}}
+@media(max-width:620px){.b3,.b4{grid-column:span 12}}
+
+/* ---------- steps ---------- */
+.step-row{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:44px 0;border-top:1px solid var(--line);align-items:start}
+.step-num{font-family:'Unbounded';font-size:15px;color:var(--acc);font-weight:800;display:flex;align-items:baseline;gap:12px}
+.step-num b{font-size:clamp(40px,5vw,64px);color:var(--ink);line-height:1}
+.step-body h3{font-size:22px;margin-bottom:14px}
+.step-body p{color:var(--ink2);line-height:1.7;max-width:640px}
+.step-body .who{margin-top:18px;display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:10px 18px 10px 10px;border-radius:100px;font-size:13px;font-weight:700}
+.step-body .who i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:'Unbounded';font-size:13px}
+@media(max-width:800px){.step-row{grid-template-columns:1fr;gap:16px}}
+
+/* ---------- services accordion ---------- */
+.acc-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden;transition:.3s}
+.acc-item.open{box-shadow:var(--shadow)}
+.acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 30px;background:none;border:none;cursor:pointer;font-family:'Unbounded';font-size:17px;font-weight:600;color:var(--ink);text-align:left}
+.acc-head .price{font-family:'Manrope';color:var(--acc);font-weight:900;font-size:clamp(19px,2.1vw,25px);line-height:1.05;white-space:nowrap;letter-spacing:-.045em;text-shadow:0 1px 0 rgba(91,77,255,.08)}
+.acc-head .chev{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.3s;flex-shrink:0}
+.acc-item.open .chev{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-inner{padding:0 30px 30px;color:var(--ink2);line-height:1.7}
+.acc-inner ul{list-style:none;margin-top:14px}
+.acc-inner li{padding:7px 0 7px 26px;position:relative;font-size:14.5px}
+.acc-inner li::before{content:'→';position:absolute;left:0;color:var(--acc);font-weight:800}
+
+/* ---------- portfolio ---------- */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pf-card{border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer;aspect-ratio:4/3.1;border:none;padding:0;background:#fff}
+.pf-cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px;transition:.4s}
+.pf-card:hover .pf-cover{transform:scale(1.03)}
+.pf-cat{align-self:flex-start;background:rgba(14,14,20,.75);backdrop-filter:blur(6px);color:#fff;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:700}
+.pf-cover h3{color:#fff;font-size:21px;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+.pf-more{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:700;font-size:13px;opacity:0;transform:translateY(8px);transition:.35s}
+.pf-card:hover .pf-more{opacity:1;transform:none}
+@media(max-width:900px){.pf-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pf-grid{grid-template-columns:1fr}}
+
+/* ---------- pricing ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:38px 32px;display:flex;flex-direction:column;transition:.35s;position:relative}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.pcard.hot{background:var(--ink);color:#fff;border:none}
+.pcard.hot .p-price,.pcard.hot .p-name{color:#fff}
+.pcard.hot .p-feat li{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.12)}
+.pcard.hot .btn{background:var(--lime);color:var(--ink)}
+.pcard.hot .btn:hover{background:#fff}
+.p-badge{position:absolute;top:22px;right:22px;background:var(--lime);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.08em;padding:7px 14px;border-radius:100px;text-transform:uppercase}
+.p-name{font-family:'Unbounded';font-size:19px;margin-bottom:6px}
+.p-for{color:var(--ink2);font-size:13.5px;margin-bottom:26px;line-height:1.5}
+.pcard.hot .p-for{color:rgba(255,255,255,.6)}
+.p-price{font-family:'Unbounded';font-size:34px;margin-bottom:4px;color:var(--ink)}
+.p-price small{font-size:13px;font-family:'Manrope';font-weight:600;color:var(--ink2)}
+.pcard.hot .p-price small{color:rgba(255,255,255,.6)}
+.p-feat{list-style:none;margin:26px 0 30px;flex:1}
+.p-feat li{padding:10px 0;border-top:1px solid var(--line);color:var(--ink2);font-size:14px;line-height:1.5}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}}
+
+/* ---------- testimonials ---------- */
+.t-slider{position:relative;overflow:hidden;border-radius:var(--r)}
+.t-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.t-card{min-width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:46px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+.t-card .t-ava{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Unbounded';font-size:22px;font-weight:600}
+.t-card blockquote{font-size:19px;line-height:1.65;font-weight:500}
+.t-card .t-meta{margin-top:20px;color:var(--ink2);font-size:14px}
+.t-card .t-meta b{color:var(--ink);display:block;font-size:15px}
+.t-stars{color:#F5A623;letter-spacing:3px;margin-bottom:14px}
+.t-nav{display:flex;gap:10px;margin-top:22px;justify-content:center}
+.t-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:17px;transition:.25s;color:var(--ink)}
+.t-nav button:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:700px){.t-card{grid-template-columns:1fr;padding:30px}}
+
+/* ---------- faq ---------- */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 26px;background:none;border:none;cursor:pointer;font-weight:700;font-size:16.5px;color:var(--ink);text-align:left;font-family:inherit}
+.faq-q .chev{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.3s}
+.faq-item.open .chev{transform:rotate(45deg);background:var(--acc);border-color:var(--acc);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--ink2);line-height:1.7}
+.faq-a p{padding:0 26px 24px}
+
+/* ---------- contact ---------- */
+#contact{background:var(--ink);color:#fff;border-radius:44px 44px 0 0}
+#contact .sec-head .kicker{color:var(--lime)}
+#contact .sec-head .kicker::before{background:var(--lime)}
+#contact .sec-head h2{color:#fff}
+#contact .sec-head p{color:rgba(255,255,255,.6)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.c-info .row{display:flex;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.c-info .row .ic{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.c-info .row small{display:block;color:rgba(255,255,255,.45);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.c-info .row b{font-size:17px}
+.c-info .row b a{color:inherit;text-decoration:none;transition:color .2s}
+.c-info .row b a:hover{color:var(--lime)}
+.contact-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.contact-actions a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(255,255,255,.22);color:var(--lime);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.contact-actions a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.form-card{background:#fff;color:var(--ink);border-radius:var(--r);padding:40px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.form-card h3{font-size:22px;margin-bottom:8px}
+.form-card>p{color:var(--ink2);font-size:14.5px;margin-bottom:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:15px 18px;font:inherit;font-size:15px;background:var(--bg);transition:.25s;outline:none;font-family:inherit;color:var(--ink)}
+.field input:focus,.field textarea:focus{border-color:var(--acc);background:#fff}
+.field input.err{border-color:#E5484D;background:#FEF2F2}
+.honey{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+#formMsg{display:none;margin-top:16px;padding:15px 18px;border-radius:12px;font-size:14.5px;font-weight:600}
+#formMsg.ok{display:block;background:#EDFBF0;color:#1B7A33;border:1px solid #BFE9C8}
+#formMsg.bad{display:block;background:#FEF2F2;color:#B42318;border:1px solid #F5C6C8}
+@media(max-width:900px){.c-grid{grid-template-columns:1fr;gap:40px}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:44px 0;border-top:1px solid rgba(255,255,255,.1)}
+footer .f-in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer a:hover{color:var(--lime)}
+
+/* ---------- modal ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,10,18,.66);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);color:var(--ink);border-radius:26px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:44px;position:relative;animation:mIn .35s}
+@keyframes mIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.modal .m-close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:17px}
+.modal .m-cat{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--acc);text-transform:uppercase}
+.modal h3{font-size:26px;margin:12px 0 18px}
+.modal p{color:var(--ink2);line-height:1.7;margin-bottom:16px}
+.modal .m-list{list-style:none;margin:0 0 22px}
+.modal .m-list li{padding:8px 0 8px 26px;position:relative;font-size:14.5px;color:var(--ink2)}
+.modal .m-list li::before{content:'✓';position:absolute;left:0;color:var(--lime);font-weight:800}
+
+
+/* NETLINE — editorial, typographic art direction */
+:root{
+  --bg:#f1f0eb;--card:#fbfaf6;--ink:#111;--ink2:#55534f;--line:#c9c7c0;
+  --acc:#e3262e;--acc2:#e3262e;--lime:#e3262e;
+  --r:0px;--shadow:8px 8px 0 rgba(17,17,17,.10);
+}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.disp,.logo,.step-num,.p-name,.p-price,.acc-head,.mobileMenu a{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.065em;font-weight:900}
+::selection{background:var(--acc);color:#fff}
+.container{max-width:1380px;padding-left:34px;padding-right:34px}
+section{padding:104px 0}
+header{background:var(--bg);border-bottom:1px solid var(--ink)}
+header .h-in{padding:16px 0}
+header.scrolled{background:rgba(241,240,235,.96);backdrop-filter:none;border-bottom:1px solid var(--ink)}
+.logo{font-size:25px;letter-spacing:-.09em}
+.logo span{color:var(--acc)}
+nav.desktop{gap:26px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+nav.desktop a::after{height:3px;border-radius:0;background:var(--acc)}
+.btn{background:var(--acc);color:#fff;border-radius:0;padding:16px 22px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{background:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
+.btn.acc{background:var(--acc)}
+.btn.ghost{border:1px solid var(--ink);border-radius:0;box-shadow:none;background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+#burger span{border-radius:0;background:var(--ink)}
+#mobileMenu{background:var(--bg)}
+#mobileMenu a{font-size:clamp(30px,8vw,56px);text-transform:uppercase}
+#hero{min-height:92vh;padding-top:150px;padding-bottom:90px}
+#hero .grid{grid-template-columns:1.2fr .8fr;gap:24px}
+.blob{display:none}
+.hero-tag{background:transparent;border:0;border-left:4px solid var(--acc);padding:4px 12px;border-radius:0;box-shadow:none;text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.hero-tag i{background:var(--acc);box-shadow:none;animation:none}
+#hero h1{font-size:clamp(48px,8.2vw,112px);line-height:.91;letter-spacing:-.085em;margin:28px 0 26px;max-width:900px}
+#hero h1 .grad{background:none;color:var(--acc)}
+#hero p.lead{font-size:clamp(16px,1.5vw,20px);color:var(--ink2);max-width:500px;line-height:1.5}
+.hero-cta{gap:14px}
+.hero-stats{border-top:2px solid var(--ink);padding-top:22px;margin-top:48px}
+.hstat b{font-size:clamp(30px,4vw,48px);letter-spacing:-.08em}
+.hstat small{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.hstat+.hstat{border-left:1px solid var(--line);padding-left:22px}
+#sceneWrap{height:520px;filter:grayscale(1) contrast(1.2)}
+.scroll-hint{letter-spacing:.12em;text-transform:uppercase;font-size:10px}
+.marquee{background:var(--acc);color:#fff;transform:none;margin:0;padding:15px 0}
+.marquee .track{animation-duration:34s;gap:34px}
+.marquee span{font-size:clamp(15px,2vw,22px);text-transform:uppercase;letter-spacing:-.04em}
+.marquee span::after{content:'■';color:#fff}
+.sec-head{margin-bottom:48px;border-bottom:2px solid var(--ink);padding-bottom:26px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:20px}
+.sec-head .kicker{color:var(--acc);font-size:11px;letter-spacing:.15em}
+.sec-head .kicker::before{display:none}
+.sec-head h2{font-size:clamp(38px,6vw,76px);line-height:.94;letter-spacing:-.08em;margin-top:12px;text-transform:uppercase}
+.sec-head p{font-size:15px;max-width:440px;margin:0 0 4px;line-height:1.55}
+.bento{gap:12px}
+.bcard{background:var(--card);border:1px solid var(--ink);border-radius:0;padding:28px;box-shadow:none}
+.bcard:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink);border-color:var(--ink)}
+.bcard .ic{width:44px;height:44px;border-radius:0;background:var(--ink);color:#fff;margin-bottom:32px}
+.bcard .ic svg,.step-body .who i svg,.c-info .row .ic svg,.scene-fallback svg{stroke-width:1.9}
+.bcard h3{font-size:clamp(19px,2vw,25px);line-height:1.02;letter-spacing:-.06em;text-transform:uppercase}
+.bcard p{font-size:14px;line-height:1.55}
+.bcard.big{background:var(--acc);color:#fff}
+.bcard.big .ic{background:#fff;color:var(--acc)}
+.bcard.lime{background:#deddd5;color:var(--ink)}
+.step-row{grid-template-columns:180px 1fr;gap:30px;padding:34px 0;border-top:1px solid var(--ink)}
+.step-num{color:var(--acc);font-size:12px;text-transform:uppercase}
+.step-num b{font-size:clamp(54px,7vw,88px);color:var(--ink);letter-spacing:-.1em}
+.step-body h3{font-size:clamp(24px,3vw,36px);text-transform:uppercase;letter-spacing:-.07em}
+.step-body p{font-size:15px;max-width:700px}
+.step-body .who{background:transparent;border:1px solid var(--ink);border-radius:0;padding:7px 14px 7px 7px}
+.step-body .who i{border-radius:0;background:var(--acc)}
+.acc-item{background:var(--card);border:1px solid var(--ink);border-radius:0;margin-bottom:10px}
+.acc-item.open{box-shadow:5px 5px 0 var(--ink)}
+.acc-head{font-size:clamp(16px,2vw,22px);text-transform:uppercase;padding:24px}
+.acc-head .price{color:var(--acc);font-weight:900}
+.acc-head .chev,.faq-q .chev{border-radius:0;border:1px solid var(--ink)}
+.acc-item.open .chev,.faq-item.open .chev{background:var(--acc);border-color:var(--acc);border-radius:0}
+.acc-inner{color:var(--ink2)}
+.acc-inner li::before{color:var(--acc)}
+.pf-grid{gap:12px}
+.pf-card{border-radius:0;outline:1px solid var(--ink);outline-offset:-1px}
+.pf-cover{padding:22px}
+.pf-cat{border-radius:0;background:var(--acc);backdrop-filter:none;text-transform:uppercase;letter-spacing:.08em}
+.pf-cover h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.07em;text-transform:uppercase}
+.price-grid{gap:12px}
+.pcard{background:var(--card);border:1px solid var(--ink);border-radius:0;padding:30px 26px}
+.pcard:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.pcard.hot{background:var(--ink);color:#fff}
+.p-name{font-size:24px;text-transform:uppercase}
+.p-price{font-size:clamp(30px,4vw,42px);letter-spacing:-.08em}
+.p-badge{border-radius:0;background:var(--acc);color:#fff}
+.p-feat li{border-color:var(--line)}
+.t-slider{border-radius:0}
+.t-card{background:var(--card);border:1px solid var(--ink);border-radius:0;padding:38px;grid-template-columns:80px 1fr}
+.t-card .t-ava{border-radius:0;background:var(--acc);font-size:24px}
+.t-card blockquote{font-size:clamp(17px,2vw,23px);line-height:1.45;letter-spacing:-.025em}
+.t-stars{color:var(--acc)}
+.t-nav button{border-radius:0;border:1px solid var(--ink)}
+.t-nav button:hover{background:var(--acc);border-color:var(--acc)}
+.faq-item{background:var(--card);border:1px solid var(--ink);border-radius:0;margin-bottom:10px}
+.faq-q{font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:-.025em;padding:22px}
+#contact{border-radius:0;background:var(--ink);border-top:8px solid var(--acc)}
+#contact .sec-head{border-color:rgba(255,255,255,.55)}
+#contact .sec-head .kicker{color:var(--acc)}
+#contact .sec-head .kicker::before{background:var(--acc)}
+#contact .sec-head p{color:rgba(255,255,255,.7)}
+.c-info .row{border-color:rgba(255,255,255,.25)}
+.c-info .row .ic{border-radius:0;background:var(--acc)}
+.form-card{border-radius:0;padding:34px;box-shadow:8px 8px 0 var(--acc)}
+.form-card h3{font-size:30px;letter-spacing:-.07em;text-transform:uppercase}
+.field input,.field textarea{border:1px solid var(--ink);border-radius:0;background:#f1f0eb}
+.field input:focus,.field textarea:focus{border-color:var(--acc)}
+footer{border-top:1px solid rgba(255,255,255,.35)}
+.modal{border-radius:0;border:2px solid var(--ink)}
+.modal .m-close{border-radius:0;border:1px solid var(--ink)}
+#cursorDot,#cursorRing{display:none!important}
+#preloader{background:var(--acc)}
+#preloader .pl-name span{color:#fff}
+#preloader .pl-bar{border-radius:0}
+#preloader .pl-fill{background:#fff}
+@media(max-width:900px){
+ .container{padding-left:22px;padding-right:22px}
+ #hero .grid{grid-template-columns:1fr}
+ #sceneWrap{height:340px;order:-1}
+ .sec-head{grid-template-columns:1fr;gap:10px}
+ .sec-head p{margin-top:8px}
+}
+@media(max-width:620px){
+ section{padding:76px 0}
+ #hero{padding-top:120px;min-height:auto}
+ #hero h1{font-size:clamp(44px,13vw,68px)}
+ .hero-stats{gap:18px}
+ .hstat{min-width:42%}
+ .hstat+.hstat{border-left:0;padding-left:0}
+ .step-row{grid-template-columns:1fr;gap:12px}
+ .t-card{grid-template-columns:1fr;padding:25px}
+ .form-card{padding:25px}
+}
+
+
+/* ---------- immersive motion layer ---------- */
+#hero{isolation:isolate;min-height:920px;background:radial-gradient(ellipse at 76% 48%,rgba(91,77,255,.11),transparent 42%),radial-gradient(ellipse at 12% 82%,rgba(200,240,75,.12),transparent 32%)}
+#hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(14,14,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(14,14,20,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
+#sceneWrap{height:690px;min-width:0;perspective:1200px;filter:drop-shadow(0 35px 70px rgba(48,35,140,.18))}
+#scene3d{width:100%;height:100%;display:block;touch-action:pan-y}
+.hero-tag{animation:tagFloat 5s ease-in-out infinite}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hero-cta .btn{position:relative;overflow:hidden}
+.hero-cta .btn:after{content:"";position:absolute;inset:-80% auto -80% -35%;width:24%;transform:rotate(22deg);background:rgba(255,255,255,.28);filter:blur(8px);transition:left .7s}
+.hero-cta .btn:hover:after{left:130%}
+.bcard{transform-style:preserve-3d}
+.bcard .ic{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bcard:hover .ic{transform:translateZ(24px) rotate(-8deg) scale(1.12)}
+.step-row{transition:transform .4s,border-color .4s}
+.step-row:hover{transform:translateX(10px)}
+.pcard{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.pcard:hover{transform:translateY(-12px) rotateX(2deg) rotateY(-2deg);box-shadow:0 28px 70px rgba(30,25,80,.15)}
+.marquee{position:relative;z-index:2;box-shadow:0 18px 40px rgba(14,14,20,.12)}
+.sec-head h2{text-wrap:balance}
+@media(max-width:1000px){#hero{min-height:auto;padding-top:130px}#sceneWrap{height:460px;order:-1;display:block!important}.hero-tag{font-size:11px}}
+@media(max-width:600px){#sceneWrap{height:340px;margin:0 -16px}#hero h1{font-size:clamp(34px,10vw,48px)}.hero-stats{margin-top:36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* ===== NETLINE / ART DIRECTION v2 — editorial, kinetic, tactile ===== */
+:root{--bg:#f1f0eb;--card:#fbfaf6;--ink:#111116;--ink2:#666570;--line:rgba(17,17,22,.18);--acc:#604bff;--acc2:#a38bff;--lime:#d7ff45;--r:3px;--shadow:0 28px 80px rgba(22,18,55,.16)}
+body{background:#f1f0eb;background-image:radial-gradient(rgba(17,17,22,.12) .65px,transparent .65px);background-size:5px 5px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+#readingProgress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--lime);z-index:1001;box-shadow:0 0 18px rgba(215,255,69,.9)}
+#ambientOrb{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(96,75,255,.13),rgba(163,139,255,.06) 38%,transparent 70%);mix-blend-mode:multiply;transition:opacity .3s}
+header{mix-blend-mode:normal}
+header.scrolled{background:rgba(241,240,235,.88);border-bottom:1px solid rgba(17,17,22,.2);backdrop-filter:blur(22px)}
+header .h-in{padding:22px 0}
+.logo{font-size:22px;letter-spacing:-.09em}
+.logo:before{content:"✳";font-family:Arial;font-size:15px;margin-right:8px;color:var(--acc);display:inline-block;animation:logoSpin 14s linear infinite}
+@keyframes logoSpin{to{transform:rotate(360deg)}}
+nav.desktop{gap:26px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+nav.desktop a:before{content:"/";color:var(--acc);margin-right:7px;opacity:.65}
+.btn{border-radius:2px;text-transform:uppercase;letter-spacing:.055em;font-size:12px;padding:17px 23px;box-shadow:4px 4px 0 var(--lime);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--lime)}
+.btn.ghost{box-shadow:none}
+#hero{min-height:100vh;padding-top:160px;padding-bottom:110px;position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(255,255,255,.46),transparent 52%),radial-gradient(ellipse at 82% 50%,rgba(96,75,255,.18),transparent 40%)}
+#hero:after{content:"N°01 / DIGITAL OBJECTS";position:absolute;right:26px;top:48%;writing-mode:vertical-rl;font-size:10px;font-weight:800;letter-spacing:.22em;color:rgba(17,17,22,.42)}
+#hero:before{background-image:linear-gradient(rgba(17,17,22,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,22,.075) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent 92%)}
+#hero .grid{grid-template-columns:1.04fr .96fr;gap:8px;max-width:1380px}
+#hero h1{font-size:clamp(54px,7.3vw,106px);line-height:.86;letter-spacing:-.105em;max-width:760px;text-transform:uppercase;text-wrap:balance}
+#hero h1 .grad{color:var(--acc);position:relative;display:inline-block}
+#hero h1 .grad:after{content:"";position:absolute;left:0;bottom:-.08em;width:100%;height:.075em;background:var(--lime);transform:skewX(-18deg);z-index:-1}
+.hero-tag{border:1px solid var(--ink);border-left:7px solid var(--acc);background:rgba(251,250,246,.72);padding:11px 15px;font-size:10px;letter-spacing:.15em;box-shadow:5px 5px 0 rgba(17,17,22,.12)}
+.hero-tag i{background:var(--lime);box-shadow:0 0 0 4px rgba(215,255,69,.28);animation:pulse 1.6s infinite}
+#hero p.lead{font-size:clamp(16px,1.35vw,19px);max-width:470px;color:#53525c}
+.hero-stats{border-top:1px solid var(--ink);gap:0;margin-top:55px;padding-top:20px}
+.hstat b{font-size:clamp(32px,3.8vw,52px);color:var(--acc);letter-spacing:-.1em}
+.hstat small{font-size:9px;letter-spacing:.13em;line-height:1.5}
+#sceneWrap{height:720px;filter:drop-shadow(0 42px 45px rgba(61,44,150,.22));transform:scale(1.05);transform-origin:center}
+#scene3d{overflow:visible}
+.scroll-hint{left:24px;bottom:32px;transform:none;align-items:flex-start;color:var(--ink);font-size:9px;letter-spacing:.22em}
+.scroll-hint:before{content:"↓";font-size:24px;color:var(--acc);font-weight:300}
+.scroll-hint:after{display:none}
+.marquee{background:var(--lime);color:var(--ink);padding:19px 0;transform:rotate(-1.4deg) scale(1.02);margin:8px -20px 30px;box-shadow:0 15px 40px rgba(17,17,22,.13);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.marquee span{font-size:clamp(17px,2.1vw,25px);font-weight:800;letter-spacing:-.07em}
+.marquee span:after{content:"✳";color:var(--acc);font-size:25px}
+section:not(#hero){position:relative;isolation:isolate}
+section:not(#hero):before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--ink),transparent);opacity:.28}
+#why:after,#steps:after,#services:after,#works:after,#pricing:after,#faq:after{position:absolute;right:3vw;top:70px;font-family:'Unbounded';font-size:clamp(50px,10vw,150px);font-weight:800;letter-spacing:-.12em;color:rgba(96,75,255,.045);z-index:-1;line-height:1}
+#why:after{content:"01"}#steps:after{content:"02"}#services:after{content:"03"}#works:after{content:"04"}#pricing:after{content:"05"}#faq:after{content:"06"}
+.sec-head{grid-template-columns:1.2fr .8fr;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:30px;margin-bottom:58px}
+.sec-head .kicker{font-size:10px;letter-spacing:.24em}
+.sec-head h2{font-size:clamp(42px,6.6vw,88px);line-height:.88;letter-spacing:-.105em;max-width:850px}
+.sec-head p{border-left:3px solid var(--lime);padding-left:18px;font-size:14px;max-width:410px}
+.bento{gap:14px;perspective:1200px}
+.bcard{background:rgba(251,250,246,.85);border:1px solid rgba(17,17,22,.7);padding:32px;min-height:245px;box-shadow:5px 5px 0 rgba(17,17,22,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background .3s}
+.bcard:before{content:"↗";position:absolute;right:22px;top:18px;font-size:23px;color:var(--acc);opacity:.7}
+.bcard:hover{transform:translateY(-9px) rotateX(2deg) rotateY(-2deg);box-shadow:12px 14px 0 var(--lime);background:#fff}
+.bcard .ic{width:58px;height:58px;background:var(--lime);color:var(--ink);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--acc);margin-bottom:42px}
+.bcard.big{background:var(--acc);box-shadow:5px 5px 0 var(--lime)}.bcard.big:before{color:#fff}.bcard.big .ic{background:var(--lime);color:var(--ink)}
+.bcard.lime{background:var(--lime);box-shadow:5px 5px 0 var(--acc)}.bcard.lime .ic{background:var(--ink);color:var(--lime);box-shadow:4px 4px 0 var(--acc)}
+.bcard h3{font-size:clamp(19px,2.2vw,27px);letter-spacing:-.08em}
+.step-row{position:relative;grid-template-columns:210px 1fr;padding:48px 18px;border-top:1px solid rgba(17,17,22,.45);transition:background .3s,padding .3s}
+.step-row:hover{background:rgba(215,255,69,.18);padding-left:28px;transform:none}
+.step-num b{font-size:clamp(66px,8vw,112px);color:transparent;-webkit-text-stroke:1px var(--acc);letter-spacing:-.13em}
+.step-body h3{font-size:clamp(24px,3.4vw,42px);letter-spacing:-.09em}
+.step-body .who{border:1px solid var(--ink);box-shadow:3px 3px 0 var(--lime);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.step-body .who i{background:var(--acc);box-shadow:2px 2px 0 var(--lime)}
+.acc-item{box-shadow:4px 4px 0 rgba(17,17,22,.08);transition:transform .3s,box-shadow .3s}
+.acc-item:hover{transform:translateX(6px);box-shadow:8px 8px 0 var(--lime)}
+.acc-head{font-size:clamp(17px,2.4vw,26px);letter-spacing:-.07em;padding:29px}
+.acc-head .price{background:var(--lime);color:var(--ink);padding:8px 12px;font-size:12px}
+.acc-head .chev{background:var(--ink);color:#fff;border:0}
+.pf-grid{gap:16px}
+.pf-card{aspect-ratio:4/4.2;box-shadow:6px 6px 0 var(--ink);transition:transform .45s,box-shadow .45s}
+.pf-card:after{content:"NETLINE / SELECTED WORK";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:'Unbounded';font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.4);white-space:nowrap;pointer-events:none}
+.pf-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:12px 14px 0 var(--lime)}
+.pf-cover{padding:26px;background-image:linear-gradient(180deg,rgba(10,10,20,.05),rgba(10,10,20,.72))}
+.pf-cover h3{font-size:clamp(23px,3vw,38px)}
+.pcard{box-shadow:5px 5px 0 rgba(17,17,22,.1);padding:36px 30px}
+.pcard.hot{background:linear-gradient(145deg,#17151f,#292044 70%,#5140b7);box-shadow:8px 8px 0 var(--lime);position:relative;overflow:hidden}
+.pcard.hot:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(215,255,69,.38);border-radius:50%;right:-120px;top:-100px;box-shadow:0 0 0 22px rgba(215,255,69,.04),0 0 0 48px rgba(215,255,69,.035),0 0 0 76px rgba(215,255,69,.025)}
+.pcard.hot>*{position:relative}
+.pcard:hover{transform:translateY(-10px) rotateX(2deg);box-shadow:10px 12px 0 var(--lime)}
+.p-badge{background:var(--lime);color:var(--ink);box-shadow:3px 3px 0 var(--acc)}
+.p-price{font-size:clamp(32px,4vw,48px)}
+.t-card{background:linear-gradient(120deg,#fff,rgba(215,255,69,.12));box-shadow:8px 8px 0 var(--lime)}
+.t-card .t-ava{background:var(--acc);box-shadow:5px 5px 0 var(--lime)}
+.faq-item{box-shadow:3px 3px 0 rgba(17,17,22,.07);transition:transform .25s,box-shadow .25s}
+.faq-item:hover{transform:translateX(5px);box-shadow:7px 7px 0 var(--lime)}
+#contact{background:radial-gradient(circle at 85% 12%,rgba(96,75,255,.5),transparent 35%),#111116;border-top:10px solid var(--lime);position:relative;overflow:hidden}
+#contact:before{content:"LET'S MAKE SOMETHING MATTER";position:absolute;bottom:-.18em;left:-.02em;font-family:'Unbounded';font-size:clamp(50px,12vw,180px);font-weight:800;letter-spacing:-.11em;color:rgba(255,255,255,.035);white-space:nowrap;pointer-events:none}
+#contact .sec-head h2{font-size:clamp(45px,7vw,92px)}
+.form-card{box-shadow:10px 10px 0 var(--lime);position:relative}
+.form-card:before{content:"PROJECT / 001";position:absolute;right:22px;top:20px;font-size:9px;letter-spacing:.18em;font-weight:900;color:var(--acc)}
+.field input,.field textarea{background:#f1f0eb;border:1px solid rgba(17,17,22,.55)}
+footer{position:relative;overflow:hidden}
+footer .f-in:after{content:"DESIGNED TO BE REMEMBERED.";font-size:9px;letter-spacing:.2em;color:var(--lime)}
+.reveal{transform:translateY(55px) scale(.985);filter:blur(4px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.reveal.vis{filter:blur(0);transform:none}
+@media(max-width:1000px){#hero .grid{grid-template-columns:1fr}#sceneWrap{height:500px;transform:none}.sec-head{grid-template-columns:1fr}.sec-head p{margin-top:8px}}
+@media(max-width:600px){#hero:after{display:none}#sceneWrap{height:360px;margin:0 -10px}.sec-head h2{font-size:clamp(39px,12vw,58px)}.bcard{min-height:210px;padding:24px}.bcard .ic{margin-bottom:28px}.step-row{padding:30px 8px}.pf-card{aspect-ratio:4/3.5}.marquee{margin-bottom:10px}}
+@media(hover:none){#ambientOrb{display:none}}
+@media(prefers-reduced-motion:reduce){#ambientOrb{display:none}.reveal{filter:none;transform:none}}
+
+
+/* ---------- service price hierarchy ---------- */
+#services .acc-head{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;align-items:center;gap:clamp(12px,2vw,24px)}
+#services .acc-head .price{font-size:clamp(21px,2.35vw,29px);font-weight:900;letter-spacing:-.055em;color:var(--acc);white-space:nowrap}
+@media(max-width:600px){#services .acc-head{grid-template-columns:minmax(0,1fr) auto 28px;gap:9px;padding:20px 15px}#services .acc-head>span:first-child{font-size:clamp(14px,4vw,17px);line-height:1.15}#services .acc-head .price{font-size:clamp(17px,4.7vw,21px)}#services .acc-head .chev{width:27px;height:27px}}
+
+/* ---------- mobile performance + smart brief ---------- */
+html{scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+button,a,input,textarea{-webkit-tap-highlight-color:transparent}
+button,.btn{touch-action:manipulation}
+.brief-ai-section{background:#e8e7df;padding-top:120px;padding-bottom:110px;overflow:hidden}
+.brief-ai-section:after{content:"AI";position:absolute;right:-.02em;bottom:-.35em;font-size:clamp(180px,34vw,480px);font-weight:900;letter-spacing:-.13em;color:rgba(91,77,255,.055);pointer-events:none;z-index:-1}
+.brief-ai-section .sec-head{position:relative;z-index:1}
+.brief-ai-section .sec-head h2{color:#111116}
+.brief-ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:1}
+.brief-ai-input,.brief-ai-output{background:#fbfaf6;border:1px solid #111116;box-shadow:7px 7px 0 #111116;padding:clamp(22px,3vw,38px);min-width:0}
+.ai-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(17,17,22,.22);font-size:9px;font-weight:900;letter-spacing:.16em;color:#68665f}
+.ai-live{color:#111116;display:flex;align-items:center;gap:9px}
+.ai-live i{width:8px;height:8px;background:#d7ff45;border:1px solid #111;border-radius:50%;box-shadow:0 0 0 4px rgba(215,255,69,.28)}
+.brief-ai-input>label{display:block;font-size:clamp(20px,2.5vw,28px);font-weight:900;letter-spacing:-.06em;text-transform:uppercase;margin:26px 0 14px}
+#briefRaw{width:100%;min-height:190px;resize:vertical;border:1px solid #111;background:#f1f0eb;padding:17px;font:500 15px/1.65 Manrope,Arial,sans-serif;color:#111;outline:none;border-radius:0}
+#briefRaw:focus{border:2px solid #5b4dff;padding:16px;box-shadow:4px 4px 0 #d7ff45}
+.brief-ai-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
+.clean-toggle{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;cursor:pointer;line-height:1.35}
+.clean-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle-ui{width:38px;height:22px;border:1px solid #111;background:#d1d0c8;position:relative;flex-shrink:0;transition:.2s}
+.toggle-ui:after{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;background:#111;transition:.2s}
+.clean-toggle input:checked+.toggle-ui{background:#d7ff45}
+.clean-toggle input:checked+.toggle-ui:after{left:19px;background:#5b4dff}
+.clean-toggle input:focus-visible+.toggle-ui{outline:3px solid #5b4dff;outline-offset:3px}
+.brief-ai-note{font-size:11px;color:#77756f;margin-top:17px;line-height:1.5}
+.ai-status{color:#5b4dff}
+.brief-result{min-height:255px;padding:22px 0 14px;color:#222;line-height:1.6;overflow-wrap:anywhere}
+.result-empty{min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;color:#77756f}
+.result-empty span{font-size:36px;color:#5b4dff}
+.result-empty b{font-size:17px;color:#111}
+.result-empty small{font-size:12px}
+.brief-output-title{font-size:11px;font-weight:900;letter-spacing:.13em;color:#5b4dff;margin:17px 0 5px;text-transform:uppercase}
+.brief-output-text{font-size:14px;white-space:pre-wrap}
+.brief-output-list{padding-left:19px;font-size:14px}
+.brief-result-actions{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(17,17,22,.2);padding-top:18px}
+.brief-result-actions .btn{font-size:10px;padding:13px 15px}
+.brief-result-actions button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.brief-ai-foot{display:flex;justify-content:space-between;gap:15px;margin-top:24px;font-size:9px;font-weight:900;letter-spacing:.14em;color:#77756f;flex-wrap:wrap}
+@media(max-width:900px){.brief-ai-grid{grid-template-columns:1fr}.brief-ai-section{padding:90px 0}.brief-result{min-height:170px}.result-empty{min-height:140px}}
+@media(max-width:600px){
+ .container{padding-left:17px;padding-right:17px}
+ section{padding:68px 0}
+ #hero{padding:116px 0 76px;min-height:auto}
+ #hero h1{font-size:clamp(39px,12.5vw,58px);line-height:.92;letter-spacing:-.09em;overflow-wrap:normal}
+ #hero p.lead{font-size:15px;line-height:1.55}
+ #sceneWrap{height:300px!important;margin:0 -8px;transform:none!important}
+ #scene3d{touch-action:pan-y}
+ .hero-cta{display:grid;grid-template-columns:1fr;gap:12px}
+ .hero-cta .btn{width:100%;justify-content:center;min-height:48px}
+ .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px;padding-top:18px}
+ .hstat{min-width:0}
+ .hstat b{font-size:clamp(25px,8vw,36px)}
+ .hstat small{font-size:8px;letter-spacing:.04em}
+ .hstat+.hstat{border:0;padding-left:0}
+ .scroll-hint{display:none}
+ .marquee{margin-left:-17px;margin-right:-17px;transform:none}
+ .sec-head{margin-bottom:34px;padding-bottom:20px;gap:12px}
+ .sec-head h2{font-size:clamp(35px,11vw,54px);line-height:.95;overflow-wrap:anywhere}
+ .sec-head p{font-size:13px;line-height:1.55;padding-left:12px}
+ .bento{grid-template-columns:1fr;gap:12px}
+ .b3,.b4,.b6,.b8,.b12{grid-column:1/-1}
+ .bcard{min-height:0;padding:24px}
+ .bcard .ic{margin-bottom:22px}
+ .step-row{grid-template-columns:1fr;gap:10px;padding:27px 4px}
+ .step-num b{font-size:56px}
+ .step-body h3{font-size:24px}
+ .step-body p{font-size:14px}
+ .step-body .who{font-size:9px;max-width:100%;white-space:normal}
+ .acc-head{padding:19px 15px;gap:10px;font-size:14px;flex-wrap:wrap}
+ .acc-head .price{margin-left:auto;font-size:11px}
+ .acc-head .chev{width:30px;height:30px}
+ .acc-inner{padding:0 17px 22px;font-size:14px}
+ .pf-grid,.price-grid{grid-template-columns:1fr;gap:14px}
+ .pf-card{aspect-ratio:4/3.2}
+ .pf-more{opacity:1;transform:none}
+ .pcard{padding:26px 22px}
+ .t-card{grid-template-columns:1fr;padding:23px;gap:15px}
+ .t-card blockquote{font-size:16px}
+ .faq-q{padding:18px 15px;font-size:13px}
+ #contact{padding-top:70px}
+ .c-grid{gap:28px}
+ .form-card{padding:22px 17px;box-shadow:5px 5px 0 var(--lime)}
+ .form-card h3{font-size:25px}
+ .field input,.field textarea{font-size:16px;padding:14px}
+ .form-card .btn{min-height:48px}
+ footer .f-in{align-items:flex-start;flex-direction:column}
+ .brief-ai-section{padding:72px 0}
+ .brief-ai-input,.brief-ai-output{padding:20px 16px;box-shadow:5px 5px 0 #111}
+ .brief-ai-controls{align-items:stretch;flex-direction:column}
+ .brief-ai-controls .btn{width:100%;justify-content:center;min-height:48px}
+ .brief-result-actions{display:grid;grid-template-columns:1fr}
+ .brief-result-actions .btn{width:100%;justify-content:center;min-height:46px}
+ .brief-ai-foot{font-size:8px;line-height:1.5}
+}
+@media(hover:none){.bcard:hover,.pcard:hover,.pf-card:hover,.acc-item:hover,.faq-item:hover{transform:none;box-shadow:initial}.step-row:hover{padding-left:4px}.brief-ai-section:after{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.brief-ai-section *{animation:none!important;transition:none!important}}
+
+
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:42px}
+.demo-card{display:block;min-width:0;background:#1a1a25;border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.demo-card:hover{transform:translateY(-6px);border-color:rgba(200,240,75,.5);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.demo-visual{height:250px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;color:#fff}
+.demo-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(0,0,0,.65),rgba(0,0,0,.05))}
+.demo-visual>*{position:relative;z-index:1}.demo-visual span{font-size:11px;letter-spacing:.18em;font-weight:800}.demo-visual b{font-family:'Unbounded',sans-serif;font-size:clamp(28px,4vw,48px);line-height:.98;letter-spacing:-.06em}.demo-visual i{font-style:normal;font-size:10px;letter-spacing:.22em;font-weight:800}
+.demo-auto{background:linear-gradient(120deg,rgba(10,12,15,.2),rgba(10,12,15,.1)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85') center/cover}
+.demo-beauty{background:linear-gradient(120deg,rgba(61,32,42,.35),rgba(61,32,42,.05)),url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=85') center/cover}
+.demo-build{background:linear-gradient(120deg,rgba(20,25,30,.4),rgba(20,25,30,.05)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85') center/cover}
+.demo-coffee{background:linear-gradient(120deg,rgba(35,25,17,.4),rgba(35,25,17,.05)),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85') center/cover}
+.demo-card-info{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.demo-card-info small{color:#c8f04b;font-size:10px;letter-spacing:.15em;font-weight:800}.demo-card-info h3{font-size:17px;margin-top:7px;color:#fff}.demo-card-info>b{font-size:12px;color:#c8f04b;white-space:nowrap}.demo-disclaimer{margin-top:24px;color:#a6a6b6;font-size:12px;line-height:1.6}
+@media(max-width:700px){.demo-grid{grid-template-columns:1fr}.demo-visual{height:220px}.demo-card-info{padding:17px}}
+
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pl-name">NET<span>LINE</span></div><div class="pl-bar"><div class="pl-fill" id="plFill"></div></div><div class="pl-num" id="plNum">0%</div></div>
+<div id="cursorDot"></div><div id="cursorRing"></div>
+
+<header id="header"><div class="container h-in">
+  <a href="#hero" class="logo">NET<span>LINE</span></a>
+  <nav class="desktop">
+    <a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#demos">Демо-сайты</a><a href="#pricing">Цены</a><a href="#faq">Вопросы</a><a href="#brief-ai">AI-БРИФ</a>
+  </nav>
+  <a href="#contact" class="btn order-btn">Обсудить проект</a>
+  <button id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+</div></header>
+<div id="mobileMenu">
+  <a href="#steps">Этапы</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#demos">Демо-сайты</a><a href="#pricing">Цены</a><a href="#faq">Вопросы</a><a href="#brief-ai">AI-БРИФ</a>
+  <a href="#contact" class="btn acc">Обсудить проект</a>
+</div>
+
+<section id="hero">
+  <div class="blob blob1"></div><div class="blob blob2"></div>
+  <div class="container grid">
+    <div>
+      <span class="hero-tag"><i></i>Свободен для новых проектов — декабрь 2026</span>
+      <h1>Сайты, которые <span class="grad">приносят заявки</span>, а не просто висят в интернете</h1>
+      <p class="lead">Разрабатываю лендинги, корпоративные сайты и интернет-магазины под ключ: от прототипа до запуска и подключения приёма заявок. Ставрополь, работаю по всей России.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn acc">Обсудить проект →</a>
+        <a href="#works" class="btn ghost">Смотреть работы</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b data-count="47">0</b><small>проектов<br>запущено</small></div>
+        <div class="hstat"><b data-count="96" data-suffix="%">0</b><small>клиентов<br>рекомендуют</small></div>
+        <div class="hstat"><b data-count="5">0</b><small>дней — средний<br>срок лендинга</small></div>
+      </div>
+    </div>
+    <div id="sceneWrap">
+      <canvas id="scene3d"></canvas>
+      <div class="scene-fallback" id="sceneFallback"><div style="text-align:center"><div style="color:var(--acc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/><path d="m15 4 5 5"/></svg></div><p style="color:var(--ink2);margin-top:10px;font-weight:600">Собираю ваш сайт…</p></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">СКРОЛЛ</div>
+</section>
+
+<div class="marquee"><div class="track" id="mqTrack"></div></div>
+
+<section id="why">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Почему я</span><h2>Не агентство с брифом на 40 страниц.<br>Один подрядчик — один результат.</h2>
+      <p>Вы общаетесь напрямую с тем, кто проектирует, рисует и программирует ваш сайт. Без менеджеров-посредников, потерь информации и наценки за офис.</p></div>
+    <div class="bento">
+      <div class="bcard b4 reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="m13 11 7-7"/></svg></div><h3>Сайт → заявки, а не «картинка»</h3><p>Каждый экран проектирую под одно действие посетителя. Никаких слайдеров «потому что красиво» — только то, что конвертирует.</p></div>
+      <div class="bcard b4 big reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z"/></svg></div><h3>От 5 дней до запуска</h3><p>Типовой лендинг готов за неделю: прототип — день 1, дизайн — день 2–3, вёрстка и подключение заявок — день 4–5.</p></div>
+      <div class="bcard b4 reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div><h3>Идеально на телефоне</h3><p>Больше половины ваших клиентов придут со смартфона. Адаптив — не опция, а стандарт каждого проекта.</p></div>
+      <div class="bcard b6 lime reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 12 4-4 4 2 3-2 7 4-5 7-5-3-3 2-5-6Z"/><path d="m7 8 3-3 4 2 3-1 4 4"/></svg></div><h3>Приём заявок в подарок</h3><p>К каждой работе бесплатно подключаю форму, которая присылает заявки вам в Telegram за секунду. Проверено на этом сайте.</p></div>
+      <div class="bcard b6 reveal"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></div><h3>SEO-фундамент с первого дня</h3><p>Правильная структура, скорость загрузки до 1 секунды, микроразметка и чистый код — чтобы поисковики любили сайт с первой индексации.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="steps" style="background:#fff">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Процесс</span><h2>Разработка за 5 шагов</h2><p>Прозрачный процесс с контрольными точками: вы видите результат на каждом этапе и в любой момент можете внести правки.</p></div>
+    <div class="step-row reveal"><div class="step-num"><b>01</b> ШАГ</div><div class="step-body"><h3>Бриф и прототип структуры</h3><p>Созваниваемся на 30 минут, разбираю ваш бизнес и конкурентов. Проектирую структуру: где какой блок, что видит посетитель на каждом экране и куда он должен прийти. Получаете прототип до начала дизайна.</p><span class="who"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg></i>Срок: 1 день · Согласование прототипа</span></div></div>
+    <div class="step-row reveal"><div class="step-num"><b>02</b> ШАГ</div><div class="step-body"><h3>Дизайн, который продаёт</h3><p>Рисую макеты в Figma на реальном контенте — не «рыбой». Уникальный дизайн под ваш бренд, а не шаблон с конструктора. Показываю первые экраны на 2–3 день, правки вношу бесплатно до полного «да».</p><span class="who"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.8 1.8 0 0 1 1.4-3h1A4.9 4.9 0 0 0 22 9.8C22 6 17.5 3 12 3Z"/><path d="M7.5 10h.01M10 7h.01M15 7.5h.01M17 11h.01"/></svg></i>Срок: 2–3 дня · 2 раунда правок включены</span></div></div>
+    <div class="step-row reveal"><div class="step-num"><b>03</b> ШАГ</div><div class="step-body"><h3>Адаптивная вёрстка</h3><p>Превращаю макет в живой код: чистый HTML/CSS/JS, скорость загрузки до 1 секунды, идеальная работа на смартфонах, планшетах и больших экранах. Тестирую в 5 браузерах перед сдачей.</p><span class="who"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.4 2.4-1.5-.6a8 8 0 0 1-1.7 1l-.2 1.6h-2.8l-.3-1.6a8 8 0 0 1-1.7-1l-1.5.6-1.4-2.4 1.2-1a8 8 0 0 1 0-2l-1.2-1 1.4-2.4 1.5.6a8 8 0 0 1 1.7-1l.3-1.6h2.8l.2 1.6a8 8 0 0 1 1.7 1l1.5-.6 1.4 2.4-1.2 1a8 8 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg></i>Срок: 1–2 дня · Проверка на реальных устройствах</span></div></div>
+    <div class="step-row reveal"><div class="step-num"><b>04</b> ШАГ</div><div class="step-body"><h3>Функционал и интеграции</h3><p>Подключаю всё нужное: форму заявки с доставкой в Telegram, карту, каталог, корзину, оплату. Настроил сам — тестирую на себе: оформляю «фиктивную» заявку и слежу, куда и как она доходит.</p><span class="who"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v6M16 3v6M6 9h12v3a6 6 0 0 1-12 0V9ZM12 18v3"/></svg></i>Заявки летят в Telegram и на почту</span></div></div>
+    <div class="step-row reveal"><div class="step-num"><b>05</b> ШАГ</div><div class="step-body"><h3>Запуск и передача</h3><p>Публикую сайт, подключаю домен и SSL, настраиваю базовое SEO и аналитику. Записываю видеоинструкцию по управлению сайтом — вы сможете менять тексты и цены сами, без программиста.</p><span class="who"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1 2-1 4-1 4s2 0 4-1l9-9a5 5 0 0 0-7-7l-9 9Z"/><path d="M8 12 5 9M12 16l3 3M7 17l-3 3"/><circle cx="15" cy="7" r="1"/></svg></i>Домен + SSL + инструкция в комплекте</span></div></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Услуги</span><h2>Что я делаю</h2><p>Цены — «от», потому что итоговая смета зависит от объёма. Точную стоимость назову после брифа — в течение 24 часов и без «раздувания».</p></div>
+    <div id="servicesAcc"></div>
+  </div>
+</section>
+
+<section id="works" style="background:#fff">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Портфолио</span><h2>Свежие проекты</h2><p>Кликните на любую работу — откроется карточка проекта с задачей, решением и результатом.</p></div>
+    <div class="pf-grid" id="pfGrid"></div>
+  </div>
+</section>
+
+<section id="demos" class="demo-showcase" style="background:#101018;color:#fff">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker" style="color:#c8f04b">ИНТЕРАКТИВНЫЕ КОНЦЕПТЫ</span><h2 style="color:#fff">Посмотрите, каким<br>может быть ваш сайт</h2><p style="color:#b9b9c8">Не шаблонные картинки, а отдельные демонстрационные страницы. Откройте любой концепт и изучите его на компьютере или телефоне.</p></div>
+    <div class="demo-grid">
+      <a class="demo-card" href="/demos/auto.html"><div class="demo-visual demo-auto"><span>01 / AUTO</span><b>DRIVE<br>GARAGE</b><i>СЕРВИС · ДЕТЕЙЛИНГ</i></div><div class="demo-card-info"><div><small>АВТОСЕРВИС</small><h3>Премиальный сервис</h3></div><b>Открыть ↗</b></div></a>
+      <a class="demo-card" href="/demos/beauty.html"><div class="demo-visual demo-beauty"><span>02 / BEAUTY</span><b>FORMA<br>BEAUTY</b><i>BEAUTY STUDIO</i></div><div class="demo-card-info"><div><small>САЛОН КРАСОТЫ</small><h3>Эстетика и запись</h3></div><b>Открыть ↗</b></div></a>
+      <a class="demo-card" href="/demos/build.html"><div class="demo-visual demo-build"><span>03 / BUILD</span><b>MONOLITH<br>GROUP</b><i>АРХИТЕКТУРА · СТРОИТЕЛЬСТВО</i></div><div class="demo-card-info"><div><small>СТРОИТЕЛЬСТВО</small><h3>Сайт компании</h3></div><b>Открыть ↗</b></div></a>
+      <a class="demo-card" href="/demos/coffee.html"><div class="demo-visual demo-coffee"><span>04 / FOOD</span><b>ATELIER<br>COFFEE</b><i>COFFEE · BAKERY</i></div><div class="demo-card-info"><div><small>КАФЕ И РЕСТОРАНЫ</small><h3>Гастрономический стиль</h3></div><b>Открыть ↗</b></div></a>
+    </div>
+    <div class="demo-disclaimer">Все представленные страницы — демонстрационные концепты NETLINE, созданные для показа возможностей дизайна. Названия и компании вымышлены.</div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Цены</span><h2>Прозрачные тарифы</h2><p>Фиксированная цена в договоре до начала работ. Никаких скрытых доплат в процессе — если объём меняется, обсуждаем отдельно и заранее.</p></div>
+    <div class="price-grid">
+      <div class="pcard reveal"><div class="p-name">Лендинг</div><div class="p-for">Одна страница под рекламу или услугу</div><div class="p-price">от 25 000 ₽<small> / за проект</small></div><ul class="p-feat"><li>Уникальный дизайн</li><li>Адаптив под все экраны</li><li>Форма заявок в Telegram</li><li>Базовая SEO-настройка</li><li>Срок: от 5 дней</li></ul><a href="#contact" class="btn ghost">Обсудить</a></div>
+      <div class="pcard hot reveal"><span class="p-badge">Хит</span><div class="p-name">Корпоративный сайт</div><div class="p-for">Многостраничный сайт компании под ключ</div><div class="p-price">от 55 000 ₽<small> / за проект</small></div><ul class="p-feat"><li>Всё из тарифа «Лендинг»</li><li>До 10 страниц + каталог услуг</li><li>Админка для самостоятельных правок</li><li>Подключение карт и аналитики</li><li>Срок: от 10 дней</li></ul><a href="#contact" class="btn">Обсудить</a></div>
+      <div class="pcard reveal"><div class="p-name">Интернет-магазин</div><div class="p-for">Каталог, корзина и приём оплаты</div><div class="p-price">от 90 000 ₽<small> / за проект</small></div><ul class="p-feat"><li>Каталог с фильтрами и корзиной</li><li>Онлайн-оплата и доставка</li><li>Панель управления заказами</li><li>Помощь с наполнением товарами</li><li>Срок: от 3 недель</li></ul><a href="#contact" class="btn ghost">Обсудить</a></div>
+    </div>
+    <p class="reveal" style="margin-top:26px;color:var(--ink2);font-size:14.5px">Дополнительно: ежемесячная поддержка и доработки — от 3 000 ₽/мес · настройка рекламы — от 10 000 ₽/мес.</p>
+  </div>
+</section>
+
+<section id="reviews" style="background:#fff">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Отзывы</span><h2>Что говорят клиенты</h2></div>
+    <div class="t-slider reveal"><div class="t-track" id="tTrack"></div></div>
+    <div class="t-nav"><button id="tPrev" aria-label="Назад">←</button><button id="tNext" aria-label="Вперёд">→</button></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container" style="max-width:860px">
+    <div class="sec-head reveal"><span class="kicker">FAQ</span><h2>Частые вопросы</h2></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section id="brief-ai" class="brief-ai-section">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">NETLINE / SMART BRIEF</span><h2>ОПИШИТЕ ИДЕЮ.<br>МЫ ПРЕВРАТИМ ЕЁ В ТЗ.</h2><p>Пишите как удобно — хоть коротко, хоть разговорно. Помощник уберёт грубые слова и лишний шум, а затем соберёт понятное описание задачи для разработчика.</p></div>
+    <div class="brief-ai-grid reveal">
+      <div class="brief-ai-input">
+        <div class="ai-topline"><span class="ai-live"><i></i> SMART EDITOR</span><span>01 / ВАША ИДЕЯ</span></div>
+        <label for="briefRaw">Что хотите получить?</label>
+        <textarea id="briefRaw" rows="7" maxlength="1800" placeholder="Например: хочу сайт для автомойки, чтобы выглядел дорого, были цены, фотки, кнопка записи и чтобы с телефона нормально работал..."></textarea>
+        <div class="brief-ai-controls"><label class="clean-toggle"><input id="briefCensor" type="checkbox" checked><span class="toggle-ui"></span><span>Убирать мат и грубые формулировки</span></label><button class="btn acc" id="briefProcess" type="button">Собрать ТЗ <b>↗</b></button></div>
+        <div class="brief-ai-note">Демо-режим: текст обрабатывается прямо в браузере и никуда не отправляется.</div>
+      </div>
+      <div class="brief-ai-output">
+        <div class="ai-topline"><span>02 / РЕЗУЛЬТАТ</span><span class="ai-status" id="briefStatus">ОЖИДАЕТ ВВОДА</span></div>
+        <div class="brief-result" id="briefResult" aria-live="polite"><div class="result-empty"><span>✳</span><b>Здесь появится структурированное ТЗ</b><small>Опишите идею слева и нажмите «Собрать ТЗ».</small></div></div>
+        <div class="brief-result-actions"><button class="btn ghost" id="briefCopy" type="button" disabled>Копировать текст</button><button class="btn" id="briefToForm" type="button" disabled>Вставить в заявку ↓</button></div>
+      </div>
+    </div>
+    <div class="brief-ai-foot"><span>NETLINE INTELLIGENCE / 001</span><span>ЧЕЛОВЕЧЕСКАЯ ИДЕЯ → ПОНЯТНОЕ ТЕХНИЧЕСКОЕ ЗАДАНИЕ</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="c-grid">
+      <div class="c-info reveal">
+        <div class="sec-head" style="margin-bottom:36px"><span class="kicker">Контакты</span><h2>Обсудим ваш проект?</h2><p>Оставьте заявку — отвечу в течение часа в рабочее время. Или напишите напрямую: сначала задам пару вопросов, потом предложу решение и цену.</p></div>
+        <div class="row contact-phone"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg></div><div><small>Телефон</small><b><a href="tel:+79282510456">+7 (928) 251-04-56</a></b><div class="contact-actions"><a href="tel:+79282510456">Позвонить ↗</a></div></div></div>
+        <div class="row"><div class="ic">ВК</div><div><small>ВКонтакте</small><b><a href="https://vk.ru/id638587950" target="_blank" rel="noopener">Написать в VK ↗</a></b></div></div>
+        <div class="row"><div class="ic">М</div><div><small>MAX</small><b><a href="https://max.ru/" target="_blank" rel="noopener">Открыть MAX ↗</a></b><span style="display:block;color:var(--muted);font-size:12px;margin-top:3px">Персональную ссылку добавим после получения профиля</span></div></div>
+        <div class="row"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>Город</small><b>Ставрополь · удалённо по РФ</b></div></div>
+      </div>
+      <form class="form-card reveal" id="leadForm" novalidate>
+        <h3>Оставить заявку</h3>
+        <p>Оставьте контакты и кратко опишите задачу. Заявка попадёт в защищённую панель заявок NETLINE.</p>
+        <div class="field"><label for="fName">Ваше имя *</label><input id="fName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name"></div>
+        <div class="field"><label for="fPhone">Телефон *</label><input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+        <div class="field"><label for="fMsg">О проекте</label><textarea id="fMsg" name="msg" rows="3" placeholder="Например: нужен лендинг для автосервиса…"></textarea></div>
+        <input class="honey" id="fHoney" name="_hp_c90999e657" tabindex="-1" autocomplete="off">
+        <button type="submit" class="btn acc" id="submitBtn" style="width:100%;justify-content:center">Отправить заявку →</button>
+        <div id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container f-in">
+  <a href="#hero" class="logo">NET<span style="color:var(--lime)">LINE</span></a>
+  <span>© 2026 NETLINE · Веб-разработка, Ставрополь</span>
+  <a href="#contact">Заказать проект</a><span style="font-size:11px;opacity:.55">NETLINE ADMIN · закрытая CRM готовится</span>
+</div></footer>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal"><button class="m-close" id="modalClose">✕</button><div id="modalBody"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== PRELOADER (не может зависнуть: таймер + предохранитель) ===== */
+(function(){var p=0,f=document.getElementById('plFill'),n=document.getElementById('plNum');
+var t=setInterval(function(){p=Math.min(p+Math.random()*14+6,100);f.style.width=p+'%';n.textContent=Math.round(p)+'%';
+if(p>=100){clearInterval(t);setTimeout(done,300);}},130);
+function done(){document.getElementById('preloader').classList.add('done');}
+setTimeout(done,3500);})();
+
+/* ===== CURSOR ===== */
+(function(){var d=document.getElementById('cursorDot'),r=document.getElementById('cursorRing'),mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;d.style.left=mx+'px';d.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.addEventListener('mouseover',function(e){var t=e.target.closest('a,button,.pf-card,.acc-head,.faq-q');
+if(t){r.style.width='56px';r.style.height='56px';r.style.background='rgba(91,77,255,.08)';}
+else{r.style.width='34px';r.style.height='34px';r.style.background='transparent';}});})();
+
+/* ===== HEADER / MENU ===== */
+var header=document.getElementById('header');
+addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>40);},{passive:true});
+var burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){mm.classList.toggle('open');burger.classList.toggle('active');});
+mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');});});
+
+/* ===== MARQUEE ===== */
+(function(){var words=['Лендинги','Интернет-магазины','Корпоративные сайты','SEO-фундамент','Заявки в личный кабинет','Срок от 5 дней','Уникальный дизайн','Поддержка 24/7'];
+var html='';for(var i=0;i<2;i++)words.forEach(function(w){html+='<span>'+w+'</span>';});
+document.getElementById('mqTrack').innerHTML=html;})();
+
+/* ===== REVEAL ON SCROLL ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* ===== COUNT-UP ===== */
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+var el=e.target,to=+el.dataset.count,suf=el.dataset.suffix||'',st=null;
+(function tick(ts){if(!st)st=ts;var k=Math.min((ts-st)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(tick);})(performance.now());});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+
+/* ===== SERVICES ACCORDION ===== */
+var services=[
+{name:'Лендинг под ключ',price:'от 25 000 ₽',body:'Одна длинная страница, заточенная под одно действие — оставить заявку. Идеально для услуги, акции или запуска продукта.',items:['Анализ конкурентов и прототип структуры','Уникальный дизайн в Figma','Адаптивная вёрстка, загрузка до 1 сек','Форма заявки → Telegram + почта','Базовое SEO и подключение Яндекс.Метрики']},
+{name:'Корпоративный сайт',price:'от 55 000 ₽',body:'Многостраничный сайт компании: услуги, цены, портфолио, блог. Работает как постоянный канал продаж и доверия.',items:['До 10 страниц + структура для SEO','Админка — меняете тексты и цены сами','Формы, карты, виджеты','Аналитика и цели для рекламы','Гарантия поддержки 1 месяц']},
+{name:'Интернет-магазин',price:'от 90 000 ₽',body:'Каталог с фильтрами, корзина, онлайн-оплата и доставка. Магазин, которым реально удобно пользоваться с телефона.',items:['Каталог, карточки товаров, фильтры','Корзина и оформление заказа','Онлайн-оплата (ЮKassa и др.)','Панель заказов и наполнение','Помощь с фотографиями и текстами']},
+{name:'Поддержка и доработки',price:'от 3 000 ₽/мес',body:'Сайт — это живой организм. Обновляю контент, слежу за работоспособностью и донастраиваю конверсию по данным аналитики.',items:['Правки контента и цен','Мониторинг доступности','Мелкие доработки и новые блоки','Отчёт по посещаемости раз в месяц']}];
+var sa=document.getElementById('servicesAcc');
+services.forEach(function(s,i){var d=document.createElement('div');d.className='acc-item reveal';
+d.innerHTML='<button class="acc-head"><span>'+s.name+'</span><span class="price">'+s.price+'</span><span class="chev">+</span></button><div class="acc-body"><div class="acc-inner"><p>'+s.body+'</p><ul>'+s.items.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>';
+sa.appendChild(d);io.observe(d);});
+sa.addEventListener('click',function(e){var h=e.target.closest('.acc-head');if(!h)return;var item=h.parentElement,open=item.classList.contains('open');
+sa.querySelectorAll('.acc-item').forEach(function(x){x.classList.remove('open');x.querySelector('.acc-body').style.maxHeight=null;});
+if(!open){item.classList.add('open');var b=item.querySelector('.acc-body');b.style.maxHeight=b.scrollHeight+'px';}});
+
+/* ===== PORTFOLIO + MODAL ===== */
+var works=[
+{cat:'Лендинг',title:'Автосервис «Движок»',bg:'linear-gradient(135deg,#5B4DFF,#8B5CF6)',task:'Старый сайт не приносил записей — клиенты звали только по сарафану.',sol:'Собрал лендинг с онлайн-записью, прайсом и живыми фото работ. Заявки — прямо в Telegram механика.',res:'+64% записей за первый месяц, окупился за 3 недели.'},
+{cat:'Корпоративный сайт',title:'Студия окон «Панорама»',bg:'linear-gradient(135deg,#8B5CF6,#C8F04B)',task:'Нужен сайт с каталогом услуг и калькулятором замера.',sol:'10 страниц, калькулятор стоимости окна, админка для правок цен.',res:'60 заявок за 2 месяца с поиска и рекламы.'},
+{cat:'Интернет-магазин',title:'Магазин кофе «Обжарка»',bg:'linear-gradient(135deg,#0E0E14,#5B4DFF)',task:'Продажи только в мессенджерах, нужна витрина с оплатой.',sol:'Каталог 40 позиций, корзина, онлайн-оплата, рассылка о новых сортах.',res:'Первые онлайн-заказы в неделю после запуска.'},
+{cat:'Лендинг',title:'Фитнес-тренер Анна',bg:'linear-gradient(135deg,#C8F04B,#5B4DFF)',task:'Продажа персональных тренировок и программ питания.',sol:'Лендинг с тарифами, расписанием и формой записи на бесплатную консультацию.',res:'Конверсия страницы 8,2% — выше среднего по нише.'},
+{cat:'Корпоративный сайт',title:'Клининг «Чисто&Блеск»',bg:'linear-gradient(135deg,#4F46E5,#22D3EE)',task:'Выделиться среди десятка одинаковых клинингов города.',sol:'Яркий сайт с калькулятором уборки и до/после галереей.',res:'Рост обращений втрое за два месяца.'},
+{cat:'Лендинг',title:'NETLINE — этот сайт',bg:'linear-gradient(135deg,#8B5CF6,#4F46E5)',task:'Сделать сайт, который сам продаёт услуги веб-разработки.',sol:'Живой 3D, анимации и форма, шлющая заявки в Telegram — всё в одном файле.',res:'Вы смотрите на результат прямо сейчас.'}];
+var pg=document.getElementById('pfGrid');
+works.forEach(function(w,i){var b=document.createElement('button');b.className='pf-card reveal';b.style.background=w.bg;
+b.innerHTML='<div class="pf-cover"><span class="pf-cat">'+w.cat+'</span><div><h3>'+w.title+'</h3><span class="pf-more">Смотреть кейс →</span></div></div>';
+b.addEventListener('click',function(){openModal(w);});pg.appendChild(b);io.observe(b);});
+var mo=document.getElementById('modalOverlay');
+function openModal(w){document.getElementById('modalBody').innerHTML='<span class="m-cat">'+w.cat+'</span><h3>'+w.title+'</h3><p><b>Задача.</b> '+w.task+'</p><p><b>Решение.</b> '+w.sol+'</p><ul class="m-list"><li>'+w.res+'</li></ul><a href="#contact" class="btn acc" onclick="document.getElementById(\'modalOverlay\').classList.remove(\'show\')">Хочу так же →</a>';
+mo.classList.add('show');document.body.style.overflow='hidden';}
+function closeModal(){mo.classList.remove('show');document.body.style.overflow='';}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+mo.addEventListener('click',function(e){if(e.target===mo)closeModal();});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+/* ===== TESTIMONIALS ===== */
+var reviews=[
+{text:'Заказывал сайт для своего автосервиса. Всё чётко: сначала показали, как будет выглядеть, потом собрали. Заявки теперь прилетают прямо в Telegram — удобно, не теряются.',name:'Дмитрий К.',role:'Автосервис «Движок»'},
+{text:'Сделали калькулятор стоимости — клиент приходит уже с пониманием цены. Раньше половина звонков уходила на «сколько стоит?», теперь люди сразу записываются на замер.',name:'Марина С.',role:'Студия окон «Панорама»'},
+{text:'Впервые магазин открылся без нервов: товары загрузили, оплату проверили, заказы приходят. Внёс правки сам по видеоинструкции — без всяких программистов.',name:'Ислам А.',role:'Магазин кофе «Обжарка»'},
+{text:'Мне нужен был сайт не «как у всех». Получилось ровно то, что хотела: яркое, живое, на телефоне всё идеально. Девушки после записи пишут, что сайт «внушает доверие».',name:'Анна В.',role:'Фитнес-тренер'}];
+var tt=document.getElementById('tTrack'),ti=0;
+tt.innerHTML=reviews.map(function(r){return '<div class="t-card"><div class="t-ava">'+r.name[0]+'</div><div><div class="t-stars">★★★★★</div><blockquote>«'+r.text+'»</blockquote><div class="t-meta"><b>'+r.name+'</b>'+r.role+'</div></div></div>';}).join('');
+function tGo(d){ti=(ti+d+reviews.length)%reviews.length;tt.style.transform='translateX(-'+ti*100+'%)';}
+document.getElementById('tPrev').addEventListener('click',function(){tGo(-1);resetT();});
+document.getElementById('tNext').addEventListener('click',function(){tGo(1);resetT();});
+var tTimer=setInterval(function(){tGo(1);},6000);function resetT(){clearInterval(tTimer);tTimer=setInterval(function(){tGo(1);},6000);}
+var tx0=null;tt.addEventListener('touchstart',function(e){tx0=e.touches[0].clientX;},{passive:true});
+tt.addEventListener('touchend',function(e){if(tx0===null)return;var dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>40)tGo(dx<0?1:-1);tx0=null;},{passive:true});
+
+/* ===== FAQ ===== */
+var faqs=[
+{q:'Сколько стоит сайт?',a:'Лендинг — от 25 000 ₽, корпоративный сайт — от 55 000 ₽, интернет-магазин — от 90 000 ₽. Точную смету называю после короткого брифа — в течение 24 часов. Цена фиксируется в договоре и не растёт в процессе.'},
+{q:'Сколько времени займёт разработка?',a:'Лендинг — от 5 дней, корпоративный — от 10, магазин — от 3 недель. Сроки прописываю в договоре с контрольными точками, вы видите промежуточные результаты на каждом этапе.'},
+{q:'Смогу ли я менять сайт сам?',a:'Да. Для многостраничных сайтов делаю простую админку и записываю видеоинструкцию: как поменять цены, добавить новость или фото. Обычно на освоение уходит 15 минут.'},
+{q:'Куда будут приходить заявки с сайта?',a:'Заявка попадёт в защищённую панель заявок NETLINE. Дополнительно можно настроить уведомления в Telegram и сообщения в VK.'},
+{q:'Что если сайт понадобится доработать через полгода?',a:'Поддерживаю свои проекты: первый месяц после запуска — бесплатно, дальше по тарифу поддержки от 3 000 ₽/мес или по разовым правкам.'},
+{q:'Работаете по договору и с самозанятыми?',a:'Да, работаю официально как самозанятый: договор, чек, поэтапная оплата 50/50. Для юридических лиц — полный комплект закрывающих документов.'}];
+var fl=document.getElementById('faqList');
+faqs.forEach(function(f){var d=document.createElement('div');d.className='faq-item reveal';
+d.innerHTML='<button class="faq-q">'+f.q+'<span class="chev">+</span></button><div class="faq-a"><p>'+f.a+'</p></div>';fl.appendChild(d);io.observe(d);});
+fl.addEventListener('click',function(e){var q=e.target.closest('.faq-q');if(!q)return;var item=q.parentElement,open=item.classList.contains('open');
+fl.querySelectorAll('.faq-item').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
+if(!open){item.classList.add('open');var b=item.querySelector('.faq-a');b.style.maxHeight=b.scrollHeight+'px';}});
+
+/* ===== PHONE MASK + FORM → NETLINE ADMIN ===== */
+var phone=document.getElementById('fPhone');
+phone.addEventListener('input',function(){var d=phone.value.replace(/\D/g,'');
+if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);
+var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=5)r+=') '+d.slice(4,7);if(d.length>=8)r+='-'+d.slice(7,9);if(d.length>=10)r+='-'+d.slice(9,11);
+phone.value=r;});
+var leadShownAt=Date.now();
+document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();
+var name=document.getElementById('fName'),msg=document.getElementById('fMsg'),honey=document.getElementById('fHoney'),box=document.getElementById('formMsg');
+name.classList.remove('err');phone.classList.remove('err');box.className='';box.id='formMsg';box.textContent='';
+var ok=true;if(!name.value.trim()){name.classList.add('err');ok=false;}if(phone.value.replace(/\D/g,'').length!==11){phone.classList.add('err');ok=false;}
+if(!ok){box.classList.add('bad');box.textContent='Заполните имя и корректный телефон — без них не смогу вам ответить.';return;}
+if(honey.value){box.classList.add('ok');box.textContent='Спасибо!';return;}
+var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Отправляю…';
+var fd=new FormData();fd.append('name',name.value.trim());fd.append('phone',phone.value);fd.append('message',msg.value.trim());fd.append('_hp_c90999e657',honey.value);fd.append('_submit_time',String(leadShownAt));fd.append('_request_id','r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
+fetch('https://api.tuqo.ru/f/103bf06c-4b6b-4c57-978e-02b8cda7f190',{method:'POST',body:fd})
+.then(function(r){if(!r.ok)throw new Error('server');return r.json().catch(function(){return {};});})
+.then(function(){box.classList.add('ok');box.textContent='Спасибо! Заявка отправлена. Я свяжусь с вами.';name.value='';phone.value='';msg.value='';})
+.catch(function(){box.classList.add('bad');box.textContent='Не удалось отправить заявку. Попробуйте позже или свяжитесь через VK / телефон.';})
+.finally(function(){btn.disabled=false;btn.textContent='Отправить заявку →';});});
+
+/* ===== IMMERSIVE 3D STUDIO SCENE ===== */
+(function(){
+  var wrap=document.getElementById('sceneWrap'),cv=document.getElementById('scene3d'),fallback=document.getElementById('sceneFallback');
+  try{
+    if(!window.THREE)throw new Error('WebGL library unavailable');
+    var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+    renderer.outputEncoding=THREE.sRGBEncoding;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.15;
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,.15,13.8);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x514b85,1.45));
+    var key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(5,7,9);scene.add(key);
+    var violet=new THREE.PointLight(0x6554ff,3.8,28);violet.position.set(-5,1,5);scene.add(violet);
+    var lime=new THREE.PointLight(0xc8f04b,2.4,22);lime.position.set(5,-3,3);scene.add(lime);
+    var blue=new THREE.PointLight(0x28b7ff,1.5,20);blue.position.set(0,5,-4);scene.add(blue);
+
+    var root=new THREE.Group();scene.add(root);
+    var matGlass=new THREE.MeshPhysicalMaterial({color:0x17172a,metalness:.72,roughness:.2,clearcoat:1,clearcoatRoughness:.12});
+    var matEdge=new THREE.MeshStandardMaterial({color:0xbab9d5,metalness:.92,roughness:.22});
+    var matWhite=new THREE.MeshStandardMaterial({color:0xf7f7ff,metalness:.25,roughness:.3});
+    var matViolet=new THREE.MeshStandardMaterial({color:0x6554ff,metalness:.55,roughness:.2,emissive:0x2410a0,emissiveIntensity:.3});
+    var matLime=new THREE.MeshStandardMaterial({color:0xc8f04b,metalness:.35,roughness:.22,emissive:0x455b00,emissiveIntensity:.22});
+
+    // Main floating desktop monitor with a designed interface on its screen.
+    var monitor=new THREE.Group();root.add(monitor);
+    var body=new THREE.Mesh(new THREE.BoxGeometry(5.5,3.55,.22),matGlass);monitor.add(body);
+    var rim=new THREE.Mesh(new THREE.BoxGeometry(5.62,3.67,.12),matEdge);rim.position.z=-.08;monitor.add(rim);body.position.z=.04;
+    var screenCanvas=document.createElement('canvas');screenCanvas.width=1200;screenCanvas.height=760;
+    var ctx=screenCanvas.getContext('2d');
+    var grad=ctx.createLinearGradient(0,0,1200,760);grad.addColorStop(0,'#17152f');grad.addColorStop(.55,'#29205f');grad.addColorStop(1,'#111321');ctx.fillStyle=grad;ctx.fillRect(0,0,1200,760);
+    ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(48,42,1104,54);
+    ctx.fillStyle='#fff';ctx.font='bold 34px Arial';ctx.fillText('NETLINE',78,80);
+    ctx.fillStyle='#c8f04b';ctx.fillRect(990,59,118,22);
+    ctx.fillStyle='#fff';ctx.font='bold 66px Arial';ctx.fillText('DIGITAL',78,260);ctx.fillText('EXPERIENCE',78,340);
+    ctx.fillStyle='#c8f04b';ctx.fillRect(78,385,210,8);
+    ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='26px Arial';ctx.fillText('Websites that move business forward.',78,455);
+    ctx.fillStyle='#6554ff';ctx.fillRect(78,520,210,68);ctx.fillStyle='#fff';ctx.font='bold 22px Arial';ctx.fillText('START A PROJECT',100,563);
+    // decorative interface blocks
+    ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(770,160,320,430);ctx.fillStyle='rgba(200,240,75,.9)';ctx.beginPath();ctx.arc(930,365,112,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(930,365,145,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#211c52';ctx.fillRect(865,300,130,130);ctx.fillStyle='#fff';ctx.font='bold 30px Arial';ctx.fillText('3D',900,380);
+    var screenTex=new THREE.CanvasTexture(screenCanvas);screenTex.encoding=THREE.sRGBEncoding;
+    var screen=new THREE.Mesh(new THREE.PlaneGeometry(5.35,3.4),new THREE.MeshBasicMaterial({map:screenTex}));screen.position.z=.16;monitor.add(screen);
+    var stand=new THREE.Mesh(new THREE.CylinderGeometry(.12,.22,.85,32),matEdge);stand.position.set(0,-2.05,-.02);monitor.add(stand);
+    var foot=new THREE.Mesh(new THREE.BoxGeometry(1.65,.12,.75),matEdge);foot.position.set(0,-2.48,-.02);monitor.add(foot);
+    monitor.rotation.y=-.12;monitor.rotation.x=.035;monitor.position.set(-.05,.05,0);
+
+    // Floating mobile mockup on the right.
+    var phone=new THREE.Group();root.add(phone);phone.position.set(3.55,-.75,1.1);phone.rotation.set(.08,-.32,-.12);
+    var phBody=new THREE.Mesh(new THREE.BoxGeometry(1.42,2.72,.16),matEdge);phone.add(phBody);
+    var phScreen=new THREE.Mesh(new THREE.BoxGeometry(1.29,2.57,.035),new THREE.MeshStandardMaterial({color:0x17172a,metalness:.2,roughness:.25}));phScreen.position.z=.1;phone.add(phScreen);
+    var phTop=new THREE.Mesh(new THREE.BoxGeometry(.4,.045,.02),matWhite);phTop.position.set(0,1.19,.13);phone.add(phTop);
+    for(var j=0;j<4;j++){var tile=new THREE.Mesh(new THREE.BoxGeometry(.94,.34,.025),j===1?matLime:matViolet);tile.position.set(0,.65-j*.53,.13);phone.add(tile);}
+
+    // Floating browser windows at different depths.
+    function browserCard(w,h,color){var g=new THREE.Group();var base=new THREE.Mesh(new THREE.BoxGeometry(w,h,.09),new THREE.MeshPhysicalMaterial({color:color,metalness:.5,roughness:.25,transparent:true,opacity:.93,clearcoat:1}));g.add(base);var top=new THREE.Mesh(new THREE.BoxGeometry(w-.08,.22,.025),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18}));top.position.set(0,h/2-.15,.06);g.add(top);for(var k=0;k<3;k++){var dot=new THREE.Mesh(new THREE.SphereGeometry(.035,12,12),new THREE.MeshBasicMaterial({color:[0xff6680,0xffd166,0xc8f04b][k]}));dot.position.set(-w/2+.18+k*.14,h/2-.15,.09);g.add(dot);}return g;}
+    var cardA=browserCard(1.8,1.2,0x6554ff);cardA.position.set(-3.65,1.7,-.6);cardA.rotation.set(.15,.42,-.16);root.add(cardA);
+    var cardB=browserCard(1.65,1.08,0x282744);cardB.position.set(2.65,2.15,-1.1);cardB.rotation.set(-.18,-.4,.12);root.add(cardB);
+    var cardC=browserCard(1.7,1.05,0x9a8cff);cardC.position.set(-3.1,-1.75,1.1);cardC.rotation.set(.2,.5,.18);root.add(cardC);
+
+    // Orbiting geometry, rings and a glowing core.
+    var orb=new THREE.Group();root.add(orb);
+    function torus(radius,tube,color){var m=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,16,150),new THREE.MeshStandardMaterial({color:color,metalness:.9,roughness:.18,emissive:color,emissiveIntensity:.18}));orb.add(m);return m;}
+    var ring1=torus(3.65,.018,0x8c7dff),ring2=torus(4.05,.012,0xc8f04b),ring3=torus(3.25,.012,0x3e9cff);
+    ring1.rotation.set(1.15,.2,.1);ring2.rotation.set(.55,-.65,.25);ring3.rotation.set(1.5,.9,-.35);
+    var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),matViolet);ico.position.set(-3.5,-.35,.8);root.add(ico);
+    var cube=new THREE.Mesh(new THREE.BoxGeometry(.48,.48,.48),matLime);cube.position.set(3.2,1.85,-.2);cube.rotation.set(.4,.6,.2);root.add(cube);
+    var tor=new THREE.Mesh(new THREE.TorusKnotGeometry(.34,.1,100,14),new THREE.MeshStandardMaterial({color:0x9b8cff,metalness:.8,roughness:.18}));tor.position.set(-2.8,2.35,.3);root.add(tor);
+
+    // Dense but subtle particle field.
+    var count=1900,positions=new Float32Array(count*3),colors=new Float32Array(count*3);
+    for(var i=0;i<count;i++){var rad=4.8+Math.random()*5.8,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);positions[i*3]=rad*Math.sin(phi)*Math.cos(theta);positions[i*3+1]=rad*Math.cos(phi)*.72;positions[i*3+2]=rad*Math.sin(phi)*Math.sin(theta);var c=Math.random();colors[i*3]=.45+c*.4;colors[i*3+1]=.4+c*.35;colors[i*3+2]=.75+c*.25;}
+    var pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));pGeo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+    var pMat=new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.85,depthWrite:false});var stars=new THREE.Points(pGeo,pMat);scene.add(stars);
+
+    var mouseX=0,mouseY=0,targetX=0,targetY=0,scrollP=0,visible=true,raf=0;
+    function resize(){var w=Math.max(1,wrap.clientWidth),h=Math.max(1,wrap.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+    resize();window.addEventListener('resize',resize,{passive:true});
+    wrap.addEventListener('pointermove',function(e){var r=wrap.getBoundingClientRect();mouseX=((e.clientX-r.left)/r.width-.5)*2;mouseY=((e.clientY-r.top)/r.height-.5)*2;},{passive:true});
+    wrap.addEventListener('pointerleave',function(){mouseX=0;mouseY=0;},{passive:true});
+    window.addEventListener('scroll',function(){var r=wrap.getBoundingClientRect();scrollP=Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)));},{passive:true});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;}).observe(wrap);
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var clock=new THREE.Clock();
+    function animate(){raf=requestAnimationFrame(animate);if(!visible)return;var t=clock.getElapsedTime();targetX+=(mouseX*.22-targetX)*.035;targetY+=(mouseY*.16-targetY)*.035;
+      root.rotation.y=targetX+Math.sin(t*.22)*.035;root.rotation.x=-targetY+Math.sin(t*.31)*.025;
+      monitor.position.y=.05+Math.sin(t*.72)*.11;monitor.rotation.y=-.12+Math.sin(t*.38)*.045;
+      phone.position.y=-.75+Math.sin(t*.9+1)*.18;phone.rotation.y=-.32+Math.sin(t*.55)*.12;
+      cardA.position.y=1.7+Math.sin(t*.8)*.22;cardB.position.y=2.15+Math.sin(t*.65+1)*.18;cardC.position.y=-1.75+Math.sin(t*.72+2)*.2;
+      ring1.rotation.z=t*.12;ring2.rotation.z=-t*.09;ring3.rotation.y=t*.13;ico.rotation.x=t*.55;ico.rotation.y=t*.72;cube.rotation.x=t*.35;cube.rotation.y=t*.48;tor.rotation.x=t*.35;tor.rotation.y=t*.42;stars.rotation.y=t*.012;
+      camera.position.x+=(targetX*.8-camera.position.x)*.025;camera.position.y+=(-targetY*.55-camera.position.y)*.025;camera.position.z=13.8+scrollP*1.6;camera.lookAt(0,0,0);
+      if(!reduce){renderer.render(scene,camera);}else{renderer.render(scene,camera);cancelAnimationFrame(raf);}
+    }
+    animate();
+  }catch(err){cv.style.display='none';fallback.style.display='flex';console.warn('3D scene fallback:',err);}
+})();
+</script>
+
+<div id="readingProgress" aria-hidden="true"></div><div id="ambientOrb" aria-hidden="true"></div>
+<script>
+(()=>{
+ const progress=document.getElementById('readingProgress'),orb=document.getElementById('ambientOrb');
+ let tx=innerWidth*.7,ty=innerHeight*.35,x=tx,y=ty;
+ addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';},{passive:true});
+ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;},{passive:true});
+ function tick(){x+=(tx-x)*.09;y+=(ty-y)*.09;orb.style.left=x+'px';orb.style.top=y+'px';requestAnimationFrame(tick)}
+ if(matchMedia('(hover:hover)').matches)tick();
+ document.querySelectorAll('.bcard,.pcard,.pf-card').forEach(el=>{
+  el.addEventListener('pointermove',e=>{if(matchMedia('(hover:none)').matches)return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');});
+  el.addEventListener('pointerleave',()=>{el.style.removeProperty('--mx');el.style.removeProperty('--my')});
+ });
+})();
+</script>
+
+
+<script>
+/* ===== SMART BRIEF EDITOR / локальный прототип ===== */
+(()=>{
+ const raw=document.getElementById('briefRaw'),clean=document.getElementById('briefCensor'),go=document.getElementById('briefProcess'),result=document.getElementById('briefResult'),status=document.getElementById('briefStatus'),copy=document.getElementById('briefCopy'),toForm=document.getElementById('briefToForm');
+ if(!raw||!go)return;
+ let finalText='';
+ const badWords=['блядь','бля','хуй','хуе','пизд','еба','ебл','сука','мудак','гандон','нахер','нахуй'];
+ function normalize(t){
+  t=t.replace(/[\t\r]+/g,' ').replace(/\s{2,}/g,' ').trim();
+  const slang=[[/\b(чтоб|чтобы)\b/gi,'чтобы'],[/\b(норм|нормально)\b/gi,'корректно'],[/\b(красиво|красивый|красивую)\b/gi,'визуально привлекательный'],[/\b(дорого|дорогой)\b/gi,'премиальный'],[/\b(фотки|фотки)\b/gi,'фотографии'],[/\b(телефон|телефоне)\b/gi,'мобильные устройства'],[/\b(сайт-визитка)\b/gi,'сайт-визитка']];
+  slang.forEach(([a,b])=>t=t.replace(a,b));
+  if(clean.checked){badWords.forEach(w=>{const re=new RegExp(w,'gi');t=t.replace(re,'[убрано]');});}
+  return t.replace(/\s+([,.!?])/g,'$1').replace(/([.!?]){2,}/g,'$1');
+ }
+ function makeBrief(input){
+  const low=input.toLowerCase(),lines=[];
+  let type='Тип сайта уточняется';
+  if(/интернет.?магазин|магазин|корзин|оплат|товар/.test(low))type='Интернет-магазин';
+  else if(/лендинг|одна страниц|одностранич/.test(low))type='Лендинг';
+  else if(/визитк|небольш.*сайт/.test(low))type='Сайт-визитка';
+  else if(/компан|корпоратив|несколько страниц|многостранич/.test(low))type='Корпоративный сайт';
+  else if(/автомойк|автосервис|шиномонтаж|салон|кафе|ресторан|клиник|строитель|мастер/.test(low))type='Сайт для бизнеса / услуг';
+  let style=[];
+  if(/преми|дорог|элит|статус/.test(low))style.push('премиальная визуальная подача');
+  if(/минимал|просто|лаконич/.test(low))style.push('минималистичный интерфейс');
+  if(/ярк|цветн|неон/.test(low))style.push('яркая цветовая система');
+  if(/строг|делов|официал/.test(low))style.push('сдержанный деловой стиль');
+  if(/анимац|движен|эффект|3d|3д/.test(low))style.push('анимации и выразительные визуальные эффекты');
+  let features=[];
+  const map=[[/цен|прайс|стоим/,'блок с ценами и услугами'],[/фото|галере|портфоли/,'галерея фотографий / портфолио'],[/запис|брон|встреч/,'форма записи или бронирования'],[/заявк|заказ|обратн.*связ/,'форма отправки заявок'],[/телефон|звон|контакт/,'контактная информация и кнопка звонка'],[/карт|адрес|местополож/,'карта и адрес'],[/отзыв/,'блок отзывов'],[/каталог|товар/,'каталог товаров или услуг'],[/корзин|оплат/,'корзина и онлайн-оплата'],[/личн.*кабинет|аккаунт/,'личный кабинет']];
+  map.forEach(([re,label])=>{if(re.test(low))features.push(label)});
+  if(/телефон|мобильн|смартфон|адаптив/.test(low))features.push('полная адаптация под смартфоны');
+  else features.push('обязательная адаптация под смартфоны, планшеты и компьютеры');
+  const cleanInput=normalize(input);
+  lines.push('ЗАДАЧА','Разработать '+type.toLowerCase()+' для представления бизнеса в интернете и получения обращений от потенциальных клиентов.');
+  lines.push('ВИЗУАЛЬНОЕ НАПРАВЛЕНИЕ',style.length?style.join('; ')+'.':'Подобрать визуальный стиль после уточнения пожеланий клиента.');
+  lines.push('ФУНКЦИОНАЛ',features.length?features.map(x=>'• '+x).join('\n'):'• Определить необходимые разделы и функции на этапе согласования.');
+  lines.push('ИСХОДНОЕ ПОЖЕЛАНИЕ',cleanInput);
+  lines.push('ЧТО НУЖНО УТОЧНИТЬ','• Название компании и сфера деятельности.\n• Какие страницы и разделы нужны.\n• Примеры сайтов, которые нравятся.\n• Контакты и способ получения заявок.');
+  return lines.join('\n\n');
+ }
+ go.addEventListener('click',()=>{const v=raw.value.trim();if(v.length<8){status.textContent='ДОБАВЬТЕ ОПИСАНИЕ';raw.focus();return;}finalText=makeBrief(v);result.textContent=finalText;result.style.whiteSpace='pre-wrap';status.textContent='ТЗ СФОРМИРОВАНО';copy.disabled=false;toForm.disabled=false;});
+ copy.addEventListener('click',async()=>{if(!finalText)return;try{await navigator.clipboard.writeText(finalText);copy.textContent='Скопировано ✓';setTimeout(()=>copy.textContent='Копировать текст',1800);}catch(e){status.textContent='СКОПИРУЙТЕ ВРУЧНУЮ';}});
+ toForm.addEventListener('click',()=>{const field=document.getElementById('fMsg');if(field){field.value=finalText;document.getElementById('contact').scrollIntoView({behavior:'smooth'});field.focus({preventScroll:true});}});
+})();
+</script>
+
+</body>
+</html>
