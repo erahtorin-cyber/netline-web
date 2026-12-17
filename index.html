@@ -925,18 +925,7 @@ var r='+7';if(d.length>1)r+=' ('+d.slice(1,4);if(d.length>=5)r+=') '+d.slice(4,7
 phone.value=r;});
 var leadShownAt=Date.now();
 document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim(),t=document.getElementById('fMsg').value.trim(),b=document.getElementById('formMsg');if(!n||p.replace(/\D/g,'').length!==11){b.className='bad';b.textContent='Укажите имя и телефон полностью.';return;}var btn=document.getElementById('submitBtn'),leadId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);btn.disabled=true;fetch('https://netline-api.netline26.workers.dev/api/leads',{method:'POST',headers:{'Content-Type':'text/plain; charset=utf-8'},body:JSON.stringify({name:n,phone:p,message:t,_request_id:leadId})}).then(function(r){return r.json();}).then(function(j){btn.disabled=false;if(j&&j.ok){b.className='';b.style.color='';b.textContent='Спасибо! Заявка отправлена. Отвечу в течение рабочего дня.';document.getElementById('leadForm').reset();leadId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}else{b.className='bad';b.textContent=(j&&j.message)||'Не удалось отправить заявку. Попробуйте позже или позвоните нам.';}}).catch(function(){btn.disabled=false;b.className='bad';b.textContent='Не удалось отправить заявку: сервер NETLINE временно недоступен. Попробуйте позже или позвоните нам.';});
-var name=document.getElementById('fName'),msg=document.getElementById('fMsg'),honey=document.getElementById('fHoney'),box=document.getElementById('formMsg');
-name.classList.remove('err');phone.classList.remove('err');box.className='';box.id='formMsg';box.textContent='';
-var ok=true;if(!name.value.trim()){name.classList.add('err');ok=false;}if(phone.value.replace(/\D/g,'').length!==11){phone.classList.add('err');ok=false;}
-if(!ok){box.classList.add('bad');box.textContent='Заполните имя и корректный телефон — без них не смогу вам ответить.';return;}
-if(honey.value){box.classList.add('ok');box.textContent='Спасибо!';return;}
-var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Отправляю…';
-var fd=new FormData();fd.append('name',name.value.trim());fd.append('phone',phone.value);fd.append('message',msg.value.trim());fd.append('_hp_c90999e657',honey.value);fd.append('_submit_time',String(leadShownAt));fd.append('_request_id','r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
-fetch('https://api.tuqo.ru/f/103bf06c-4b6b-4c57-978e-02b8cda7f190',{method:'POST',body:fd})
-.then(function(r){if(!r.ok)throw new Error('server');return r.json().catch(function(){return {};});})
-.then(function(){box.classList.add('ok');box.textContent='Спасибо! Заявка отправлена. Я свяжусь с вами.';name.value='';phone.value='';msg.value='';})
-.catch(function(){box.classList.add('bad');box.textContent='Не удалось отправить заявку. Попробуйте позже или свяжитесь через VK / телефон.';})
-.finally(function(){btn.disabled=false;btn.textContent='Отправить заявку →';});});
+});
 
 /* ===== IMMERSIVE 3D STUDIO SCENE ===== */
 (function(){
