@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://erahtorin-cyber.github.io/netline-web/sitemap.xml
