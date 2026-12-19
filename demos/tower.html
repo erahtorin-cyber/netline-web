@@ -15,6 +15,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{max-width:1280px;margin:auto;padding:0 24px}
 h1,h2,.serif{font-family:'Cormorant Garamond',serif;letter-spacing:.01em;font-weight:500}
+#loader{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#0a0c10;transition:opacity .8s;color:var(--ink2);font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+#loader.off{opacity:0;pointer-events:none}
 
 header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}
 header .bar{display:flex;align-items:center;justify-content:space-between;height:78px;padding:0 34px;gap:20px}
@@ -31,16 +33,15 @@ nav a:hover:after{width:100%}
 .hcta:hover{background:var(--gold);color:#0a0c10}
 header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 
-/* ===== 3D HERO ===== */
 #scene{position:relative;height:100vh;min-height:620px;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #gl.dragging{cursor:grabbing}
 .hero-ui{position:absolute;inset:0;z-index:3;pointer-events:none}
-.hero-ui .center{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);text-align:center;width:100%}
+.hero-ui .center{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);text-align:center;width:100%}
 .hero-ui .kicker{font-size:11px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;font-weight:600}
-.hero-ui h1{font-size:clamp(42px,7vw,96px);line-height:1.04;margin:14px 0 12px;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+.hero-ui h1{font-size:clamp(42px,7vw,96px);line-height:1.04;margin:14px 0 12px;text-shadow:0 4px 40px rgba(0,0,0,.45)}
 .hero-ui h1 i{font-style:italic;color:var(--gold2)}
-.hero-ui p{max-width:440px;color:rgba(244,241,234,.75);font-size:14.5px;margin:0 auto}
+.hero-ui p{max-width:440px;color:rgba(244,241,234,.78);font-size:14.5px;margin:0 auto}
 .hero-ui .btn{margin-top:22px;pointer-events:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 34px;border-radius:100px;font-size:12.5px;letter-spacing:.1em;font-weight:700;transition:.25s;text-transform:uppercase}
 .btn.gold{background:var(--gold);color:#0a0c10}
@@ -48,7 +49,6 @@ header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bot
 .btn.line{border:1px solid var(--line);color:var(--ink)}
 .btn.line:hover{border-color:var(--gold);color:var(--gold)}
 .btn.sm{padding:11px 22px;font-size:11.5px}
-/* панель этажа поверх 3D */
 .floor-panel{position:absolute;left:34px;top:110px;z-index:5;width:min(360px,calc(100vw - 68px));background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:10px;padding:24px;pointer-events:auto;transform:translateX(-16px);opacity:0;visibility:hidden;transition:.35s}
 .floor-panel.on{transform:none;opacity:1;visibility:visible}
 .fp-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
@@ -67,13 +67,11 @@ header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bot
 .flat .no{font-weight:800;font-size:14.5px}
 .flat .area{color:var(--ink2);font-size:12px}
 .flat .price{font-weight:800;font-size:13px;white-space:nowrap}
-/* вертикальная шкала этажей */
 .floor-rail{position:absolute;right:30px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:auto}
 .floor-rail:before,.floor-rail:after{content:"";width:1px;height:40px;background:var(--gold);opacity:.5}
 .floor-rail span{font-size:11.5px;color:var(--ink2);cursor:pointer;padding:5px 9px;border-radius:50%;transition:.2s;font-weight:600;font-variant-numeric:tabular-nums}
 .floor-rail span:hover{color:var(--ink)}
 .floor-rail span.cur{color:#0a0c10;background:var(--gold)}
-/* время суток */
 .time-ctl{position:absolute;left:34px;bottom:28px;z-index:5;display:flex;align-items:center;gap:14px;background:rgba(10,12,16,.5);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:100px;padding:11px 20px;pointer-events:auto}
 .time-ctl input[type=range]{width:160px;accent-color:var(--gold)}
 .time-ctl b{font-variant-numeric:tabular-nums;font-size:13px;min-width:44px}
@@ -82,7 +80,6 @@ header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bot
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:5;color:var(--ink2);font-size:10px;letter-spacing:.3em;text-transform:uppercase;animation:float 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes float{50%{transform:translate(-50%,-8px)}}
 
-/* ===== ТУР ПО КВАРТИРЕ ===== */
 .tour{position:relative;height:100vh;min-height:600px;overflow:hidden;display:none}
 .tour.on{display:block}
 .tour .t-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .55s,filter .6s}
@@ -109,7 +106,6 @@ header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bot
 .pin i{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#0a0c10;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,107,.35)}50%{box-shadow:0 0 0 9px rgba(201,162,107,0)}}
 
-/* ===== О ПРОЕКТЕ ===== */
 .about-sec{padding:90px 0}
 .a-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .a-grid img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
@@ -126,9 +122,8 @@ header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bot
 .f-box h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px}
 .f-box>p{color:var(--ink2);margin-bottom:26px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
-.fgrid .full{grid-column:1/-1}
 .field label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:4px;padding:13px 14px;color:var(--ink);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+.field input,.field select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:4px;padding:13px 14px;color:var(--ink);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
 .field input:focus,.field select:focus{border-color:var(--gold)}
 .fgrid .btn{grid-column:1/-1;margin-top:8px}
 .fok{display:none;background:rgba(201,162,107,.12);border:1px solid var(--gold);border-radius:4px;padding:14px;margin-top:16px;font-size:13.5px}
@@ -174,9 +169,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </header>
 
-<!-- ===== 3D СЦЕНА ===== -->
 <section id="scene">
   <canvas id="gl"></canvas>
+  <div id="loader">Загружаем сцену…</div>
   <div class="hero-ui">
     <div class="center">
       <span class="kicker">Резиденции у реки</span>
@@ -189,14 +184,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="floor-rail" id="rail"></div>
   <div class="time-ctl">
     <small>Время</small>
-    <input type="range" id="timeRange" min="0" max="1439" value="1230">
-    <b id="timeLabel">20:30</b>
+    <input type="range" id="timeRange" min="0" max="1439" value="1140">
+    <b id="timeLabel">19:00</b>
   </div>
   <div class="time-hint">Тяните мышью —<br>башня крутится</div>
   <div class="scroll-hint">Прокрутите вниз</div>
 </section>
 
-<!-- ===== ТУР ===== -->
 <section class="tour" id="tour">
   <div class="t-bg" id="tourBg"></div>
   <div class="t-shade"></div>
@@ -212,7 +206,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
-<!-- ===== О ПРОЕКТЕ ===== -->
 <section class="about-sec" id="about">
   <div class="wrap a-grid">
     <img class="rv" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80" alt="Башня CELESTE">
@@ -264,19 +257,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script type="module">
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
-/* ===== база ===== */
 const canvas=document.getElementById("gl");
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(46,1,.1,1200);
+scene.fog=new THREE.Fog(0x1a2333,140,760);
+const camera=new THREE.PerspectiveCamera(45,1,.5,1400);
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
 
-/* ===== данные этажей ===== */
+/* ===== данные ===== */
 const FLOORS=[];(function(){
  const rnd=(i,j,k)=>{const x=Math.sin(i*97.13+j*31.7+k)*10000;return x-Math.floor(x)};
  for(let f=22;f<=33;f++){
@@ -291,167 +292,200 @@ const FLOORS=[];(function(){
  }
 })();
 const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
-const FLOOR_H=3.2, FLOORS_N=33, BASE_Y=-FLOORS_N*FLOOR_H/2;
+const FLOOR_H=3.2,FLOORS_N=33,BASE_Y=-FLOORS_N*FLOOR_H/2;
+const GROUND=BASE_Y-2.6;
 
-/* ===== небо (градиент-сфера) ===== */
-const skyGeo=new THREE.SphereGeometry(700,32,20);
+/* ===== небо: градиент + облака + солнце ===== */
 const skyMat=new THREE.ShaderMaterial({
  side:THREE.BackSide,
- uniforms:{topC:{value:new THREE.Color(0x1b3a5e)},midC:{value:new THREE.Color(0xe8946a)},botC:{value:new THREE.Color(0x151a24)}},
+ uniforms:{
+  topC:{value:new THREE.Color(0x2b4a76)},midC:{value:new THREE.Color(0xe08a4e)},botC:{value:new THREE.Color(0x141019)},
+  sunDir:{value:new THREE.Vector3(0.5,0.4,0.6).normalize()},
+  cloudC:{value:new THREE.Color(0xf2b48a)},cloudA:{value:0.55}
+ },
  vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
- fragmentShader:"uniform vec3 topC;uniform vec3 midC;uniform vec3 botC;varying vec3 vP;void main(){float h=normalize(vP).y;vec3 c=h>0.0?mix(midC,topC,pow(clamp(h,0.0,1.0),0.6)):mix(midC,botC,pow(clamp(-h,0.0,1.0),0.5));gl_FragColor=vec4(c,1.0);}"
+ fragmentShader:`
+  uniform vec3 topC,midC,botC,sunDir,cloudC;uniform float cloudA;varying vec3 vP;
+  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+   return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*noise(p);p*=2.15;a*=0.5;}return v;}
+  void main(){
+   vec3 d=normalize(vP);float h=d.y;
+   vec3 c=h>0.0?mix(midC,topC,pow(h,0.55)):mix(midC,botC,pow(-h,0.5));
+   if(h>0.02){
+    vec2 uv=d.xz/(d.y+0.18)*0.32+vec2(3.2,1.7);
+    float n=fbm(uv*2.0);
+    float cl=smoothstep(0.44,0.78,n);
+    float fade=smoothstep(0.02,0.28,h)*smoothstep(1.0,0.5,h);
+    c=mix(c,cloudC,cl*fade*cloudA);
+   }
+   float s=max(dot(d,normalize(sunDir)),0.0);
+   c+=vec3(1.0,0.82,0.6)*pow(s,900.0)*2.6;
+   c+=vec3(1.0,0.62,0.35)*pow(s,10.0)*0.4;
+   gl_FragColor=vec4(c,1.0);
+  }`
 });
-scene.add(new THREE.Mesh(skyGeo,skyMat));
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(900,48,28),skyMat));
 
 /* ===== свет ===== */
-const sun=new THREE.DirectionalLight(0xffd9b0,2.2);sun.position.set(80,60,40);scene.add(sun);
-const hemi=new THREE.HemisphereLight(0x9db7d6,0x1a1f2a,.7);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffb27a,2.2);
+sun.position.set(90,50,60);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.camera.left=-100;sun.shadow.camera.right=100;
+sun.shadow.camera.top=130;sun.shadow.camera.bottom=-40;
+sun.shadow.camera.near=10;sun.shadow.camera.far=500;
+sun.shadow.bias=-0.0004;
+scene.add(sun);
+const hemi=new THREE.HemisphereLight(0xaac4e0,0x2a2a30,.75);scene.add(hemi);
 
-/* ===== окно-текстура (canvas) ===== */
+/* ===== текстуры окон ===== */
 function winTex(cols,rows,glow){
  const c=document.createElement("canvas");c.width=256;c.height=256;
  const g=c.getContext("2d");
- g.fillStyle="#0b0e14";g.fillRect(0,0,256,256);
+ g.fillStyle=glow?"#101722":"#151b28";g.fillRect(0,0,256,256);
  const cw=256/cols,ch=256/rows;
  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
-  if(Math.random()<0.25)continue;
-  const warm=Math.random();
-  g.fillStyle=glow?(warm>0.7?"#ffd9a0":"#ffe9c8"):"rgba(180,200,220,.16)";
+  if(Math.random()<0.3)continue;
+  g.fillStyle=glow?(Math.random()>0.7?"#ffd9a0":"#ffe9c8"):"rgba(190,210,230,.18)";
   g.fillRect(i*cw+3,j*ch+4,cw-6,ch-8);
  }
- const t=new THREE.CanvasTexture(c);
- t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
 }
-const glassMap=winTex(8,3,false);
-const glassGlow=winTex(8,3,true);
-const towerMap=winTex(16,3,true);
-const cityGlow=winTex(4,6,true);
-towerMap.repeat.set(6,1);glassGlow.repeat.set(6,1);
+const glassGlow=winTex(10,2,true);
+glassGlow.repeat.set(7,1);
+const cityGlow=winTex(4,7,true);
 
-/* ===== башня ===== */
+/* ===== башня: светлая архитектура ===== */
 const tower=new THREE.Group();scene.add(tower);
 const R=7,H=FLOORS_N*FLOOR_H;
-// стеклянное ядро со светящимися окнами
-const glassMat=new THREE.MeshStandardMaterial({map:glassMap,emissiveMap:glassGlow,emissive:0xffdf9e,emissiveIntensity:0,metalness:.9,roughness:.08,envMapIntensity:1.2});
-const core=new THREE.Mesh(new THREE.CylinderGeometry(R-0.6,R-0.6,H,64,1,true),glassMat);
-core.position.y=BASE_Y+H/2;tower.add(core);
-// балконные волны: по этажу — волновое кольцо
-const balMat=new THREE.MeshStandardMaterial({color:0xd9d3c6,roughness:.85,metalness:.05,envMapIntensity:.5});
-const balconyGeo=new THREE.CylinderGeometry(1,1,FLOOR_H*0.55,72,1,true);
-(function makeWaves(){
- for(let i=0;i<FLOORS_N;i++){
-  const geo=balconyGeo.clone();
-  const pos=geo.attributes.position;
-  const phase=i*0.55;
-  for(let v=0;v<pos.count;v++){
-   const x=pos.getX(v),z=pos.getZ(v);
-   const a=Math.atan2(z,x);
-   const rr=7+0.55*Math.sin(3*a+phase);
-   pos.setX(v,rr*Math.cos(a));pos.setZ(v,rr*Math.sin(a));
-  }
-  geo.computeVertexNormals();
-  const m=new THREE.Mesh(geo,balMat);
-  m.position.y=BASE_Y+i*FLOOR_H+FLOOR_H*0.72;
-  m.userData.floor=22+i;
-  tower.add(m);
+// стеклянное ядро
+const glassMat=new THREE.MeshPhysicalMaterial({
+ color:0xbfd6e4,metalness:.35,roughness:.06,transparent:true,opacity:.42,
+ envMapIntensity:1.6,clearcoat:.6,clearcoatRoughness:.15,
+ emissiveMap:glassGlow,emissive:0xffdf9e,emissiveIntensity:0
+});
+const core=new THREE.Mesh(new THREE.CylinderGeometry(R-0.5,R-0.5,H,64,1,true),glassMat);
+core.position.y=BASE_Y+H/2;core.castShadow=true;tower.add(core);
+// светлые волнистые балконные плиты + стеклянные ограждения
+const balMat=new THREE.MeshStandardMaterial({color:0xece6d8,roughness:.62,metalness:.04,envMapIntensity:.6});
+const railMat=new THREE.MeshPhysicalMaterial({color:0xbdd0dc,metalness:.25,roughness:.08,transparent:true,opacity:.34,envMapIntensity:1.2});
+function waveGeo(rBase,amp,h,phase){
+ const geo=new THREE.CylinderGeometry(rBase,rBase,h,84,1,true);
+ const pos=geo.attributes.position;
+ for(let v=0;v<pos.count;v++){
+  const x=pos.getX(v),z=pos.getZ(v);
+  const a=Math.atan2(z,x);
+  const rr=rBase+amp*Math.sin(3*a+phase);
+  pos.setX(v,rr*Math.cos(a));pos.setZ(v,rr*Math.sin(a));
  }
-})();
-// тёмные межэтажные полосы (прочтение этажности)
-const slabMat=new THREE.MeshStandardMaterial({color:0x2c3240,roughness:.7});
-const slabGeo=new THREE.CylinderGeometry(R+0.4,R+0.4,0.35,64);
-for(let i=0;i<=FLOORS_N;i++){
- const m=new THREE.Mesh(slabGeo,slabMat);
- m.position.y=BASE_Y+i*FLOOR_H;tower.add(m);
+ geo.computeVertexNormals();return geo;
 }
-// крыша-корона
-const crown=new THREE.Mesh(new THREE.CylinderGeometry(3.4,4.6,1.6,48),new THREE.MeshStandardMaterial({color:0xe8e2d4,roughness:.5,metalness:.2}));
-crown.position.y=BASE_Y+H+0.8;tower.add(crown);
-// подиум
-const podium=new THREE.Mesh(new THREE.CylinderGeometry(15,17,2.4,64),new THREE.MeshStandardMaterial({color:0x39404e,roughness:.9}));
-podium.position.y=BASE_Y-1.2;tower.add(podium);
-const podium2=new THREE.Mesh(new THREE.CylinderGeometry(12,13.4,1.4,64),new THREE.MeshStandardMaterial({color:0x2b3140,roughness:.9}));
-podium2.position.y=BASE_Y+0.4;tower.add(podium2);
+for(let i=0;i<FLOORS_N;i++){
+ const thisPhase=i*0.55;
+ const y=BASE_Y+i*FLOOR_H;
+ const slab=new THREE.Mesh(new THREE.CylinderGeometry(R+0.55,R+0.55,0.4,84),balMat);
+ slab.position.y=y+0.2;slab.castShadow=true;slab.receiveShadow=true;tower.add(slab);
+ const bal=new THREE.Mesh(waveGeo(R+0.42,0.55,1.35,thisPhase),balMat);
+ bal.position.y=y+1.0;bal.castShadow=true;tower.add(bal);
+ const rail=new THREE.Mesh(waveGeo(R+0.72,0.55,1.0,thisPhase),railMat);
+ rail.position.y=y+2.2;tower.add(rail);
+}
+// тёмные межэтажные линии
+const slabMat=new THREE.MeshStandardMaterial({color:0x8f8a7c,roughness:.75});
+const lineGeo=new THREE.CylinderGeometry(R+0.58,R+0.58,0.14,84);
+for(let i=0;i<=FLOORS_N;i++){
+ const m=new THREE.Mesh(lineGeo,slabMat);
+ m.position.y=BASE_Y+i*FLOOR_H+0.42;tower.add(m);
+}
+// корона и подиум
+const crown=new THREE.Mesh(new THREE.CylinderGeometry(3.6,4.8,1.7,48),new THREE.MeshStandardMaterial({color:0xf2ece0,roughness:.45,metalness:.15}));
+crown.position.y=BASE_Y+H+0.85;crown.castShadow=true;tower.add(crown);
+const podium=new THREE.Mesh(new THREE.CylinderGeometry(15,17.5,2.6,64),new THREE.MeshStandardMaterial({color:0x4a5060,roughness:.9}));
+podium.position.y=BASE_Y-1.3;podium.receiveShadow=true;tower.add(podium);
+const podium2=new THREE.Mesh(new THREE.CylinderGeometry(12,13.6,1.5,64),new THREE.MeshStandardMaterial({color:0x3a4050,roughness:.9}));
+podium2.position.y=BASE_Y+0.5;podium2.receiveShadow=true;tower.add(podium2);
 
-/* ===== вода ===== */
-const water=new THREE.Mesh(new THREE.CircleGeometry(600,64),new THREE.MeshStandardMaterial({color:0x14202e,metalness:.85,roughness:.14,envMapIntensity:1.4}));
-water.rotation.x=-Math.PI/2;water.position.y=BASE_Y-2.6;scene.add(water);
-// набережная-полоса
-const quay=new THREE.Mesh(new THREE.PlaneGeometry(360,44),new THREE.MeshStandardMaterial({color:0x272d3a,roughness:.95}));
-quay.rotation.x=-Math.PI/2;quay.position.set(0,BASE_Y-2.5,-64);scene.add(quay);
+/* ===== вода: настоящее отражение ===== */
+const reflector=new Reflector(new THREE.CircleGeometry(700,72),{
+ clipBias:0.003,textureWidth:1024,textureHeight:1024,color:0x77828e
+});
+reflector.rotation.x=-Math.PI/2;reflector.position.y=GROUND;scene.add(reflector);
+// полупрозрачный слой воды поверх
+const waterMat=new THREE.MeshStandardMaterial({color:0x1d3a52,transparent:true,opacity:.82,roughness:.16,metalness:.55,envMapIntensity:1.2,depthWrite:false});
+const water=new THREE.Mesh(new THREE.CircleGeometry(700,72),waterMat);
+water.rotation.x=-Math.PI/2;water.position.y=GROUND+0.02;scene.add(water);
+const quay=new THREE.Mesh(new THREE.PlaneGeometry(380,46),new THREE.MeshStandardMaterial({color:0x2b3242,roughness:.95}));
+quay.rotation.x=-Math.PI/2;quay.position.set(0,GROUND+0.05,-66);quay.receiveShadow=true;scene.add(quay);
 
-/* ===== город на горизонте ===== */
+/* ===== город ===== */
 const city=new THREE.Group();scene.add(city);
-const cityMat=new THREE.MeshStandardMaterial({color:0x1a2030,roughness:.9,emissiveMap:cityGlow,emissive:0xffc98a,emissiveIntensity:0});
-(function(){
- const rs=n=>{const x=Math.sin(n*999.7)*10000;return x-Math.floor(x)};
- for(let i=0;i<46;i++){
-  const w=6+rs(i)*10,d=6+rs(i+50)*10,h=8+rs(i+99)*70;
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),cityMat);
-  const ang=rs(i+7)*Math.PI*2,dist=120+rs(i+3)*260;
-  m.position.set(Math.cos(ang)*dist,BASE_Y-2.5+h/2,Math.sin(ang)*dist);
-  m.rotation.y=rs(i)*Math.PI;
-  city.add(m);
- }
-})();
+const cityMat=new THREE.MeshStandardMaterial({color:0x28303f,roughness:.85,emissiveMap:cityGlow,emissive:0xffc98a,emissiveIntensity:0});
+const rs=n=>{const x=Math.sin(n*999.7)*10000;return x-Math.floor(x)};
+for(let i=0;i<52;i++){
+ const w=6+rs(i)*10,d=6+rs(i+50)*10,h=10+rs(i+99)*74;
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),cityMat);
+ const ang=rs(i+7)*Math.PI*2,dist=130+rs(i+3)*280;
+ m.position.set(Math.cos(ang)*dist,GROUND+h/2,Math.sin(ang)*dist);
+ m.rotation.y=rs(i)*Math.PI;m.castShadow=false;m.receiveShadow=false;
+ city.add(m);
+}
 
 /* ===== звёзды ===== */
 const starGeo=new THREE.BufferGeometry();
 (function(){
- const N=700,arr=new Float32Array(N*3);
+ const N=800,arr=new Float32Array(N*3);
  for(let i=0;i<N;i++){
-  const a=Math.random()*Math.PI*2,r=300+Math.random()*300,y=40+Math.random()*260;
+  const a=Math.random()*Math.PI*2,r=320+Math.random()*420,y=50+Math.random()*330;
   arr[i*3]=Math.cos(a)*r;arr[i*3+1]=y;arr[i*3+2]=Math.sin(a)*r;
  }
  starGeo.setAttribute("position",new THREE.BufferAttribute(arr,3));
 })();
-const starMat=new THREE.PointsMaterial({color:0xcfd8ee,size:1.4,transparent:true,opacity:0});
+const starMat=new THREE.PointsMaterial({color:0xd6dff2,size:1.3,transparent:true,opacity:0,depthWrite:false});
 scene.add(new THREE.Points(starGeo,starMat));
 
-/* ===== контактная тень ===== */
+/* ===== контактная тень под башней ===== */
 (function(){
  const c=document.createElement("canvas");c.width=c.height=128;
  const g=c.getContext("2d");
  const gr=g.createRadialGradient(64,64,6,64,64,64);
- gr.addColorStop(0,"rgba(0,0,0,.55)");gr.addColorStop(1,"rgba(0,0,0,0)");
+ gr.addColorStop(0,"rgba(0,0,0,.5)");gr.addColorStop(1,"rgba(0,0,0,0)");
  g.fillStyle=gr;g.fillRect(0,0,128,128);
- const sh=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
- sh.rotation.x=-Math.PI/2;sh.position.y=BASE_Y-2.45;scene.add(sh);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(76,76),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;sh.position.y=GROUND+0.06;scene.add(sh);
 })();
 
-/* ===== орбита камеры ===== */
-const orbit={theta:0.6,phi:1.18,dist:120,tY:BASE_Y+H*0.5,tTheta:0.6,tPhi:1.18,tDist:120,tTY:BASE_Y+H*0.5};
-let selFloor=null;
-function camTarget(){
- orbit.tTheta+=0; // задавать извне
-}
+/* ===== пост-обработка ===== */
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.45,0.55,0.82);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ===== орбита ===== */
+const orbit={theta:0.7,phi:1.16,dist:130,tTheta:0.7,tPhi:1.16,tDist:130,tTY:BASE_Y+H*0.5,tY:BASE_Y+H*0.5};
+let idle=true;
 function applyCam(){
- orbit.theta+= (orbit.tTheta-orbit.theta)*0.06;
- orbit.phi  += (orbit.tPhi -orbit.phi)*0.06;
- orbit.dist += (orbit.tDist-orbit.dist)*0.06;
- orbit.tY   += (orbit.tTY -orbit.tY)*0.08;
+ orbit.theta+=(orbit.tTheta-orbit.theta)*0.06;
+ orbit.phi+=(orbit.tPhi-orbit.phi)*0.06;
+ orbit.dist+=(orbit.tDist-orbit.dist)*0.06;
+ orbit.tY+=(orbit.tTY-orbit.tY)*0.08;
  const sp=Math.sin(orbit.phi),cp=Math.cos(orbit.phi);
- camera.position.set(
-  Math.sin(orbit.theta)*sp*orbit.dist,
-  orbit.tY+Math.cos(orbit.phi)*orbit.dist,
-  Math.cos(orbit.theta)*sp*orbit.dist
- );
+ camera.position.set(Math.sin(orbit.theta)*sp*orbit.dist,orbit.tY+Math.cos(orbit.phi)*orbit.dist,Math.cos(orbit.theta)*sp*orbit.dist);
  camera.lookAt(0,orbit.tY,0);
 }
-/* drag */
 let dragging=false,moved=0,px=0,py=0;
-canvas.addEventListener("pointerdown",e=>{dragging=true;moved=0;px=e.clientX;py=e.clientY;canvas.classList.add("dragging");canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointerdown",e=>{dragging=true;moved=0;px=e.clientX;py=e.clientY;idle=false;canvas.classList.add("dragging");canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener("pointermove",e=>{
  if(!dragging)return;
- const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;
+ moved+=Math.abs(dx)+Math.abs(dy);
  orbit.tTheta-=dx*0.005;
  orbit.tPhi=Math.max(0.42,Math.min(1.42,orbit.tPhi+dy*0.003));
 });
 canvas.addEventListener("pointerup",e=>{dragging=false;canvas.classList.remove("dragging");if(moved<7)pick(e)});
-canvas.addEventListener("wheel",e=>{
- orbit.tDist=Math.max(26,Math.min(260,orbit.tDist+e.deltaY*0.12));
-},{passive:true});
+canvas.addEventListener("wheel",e=>{orbit.tDist=Math.max(24,Math.min(280,orbit.tDist+e.deltaY*0.12))},{passive:true});
 
-/* клик по этажу = raycast */
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
 function pick(e){
  const r=canvas.getBoundingClientRect();
@@ -461,11 +495,10 @@ function pick(e){
  if(hits.length)goFloor(hits[0].object.userData.floor,true);
 }
 function focusFloor(f){
- const y=BASE_Y+(f-22)*FLOOR_H+FLOOR_H*0.6;
- orbit.tTY=y;orbit.tDist=44;orbit.tPhi=1.22;
+ orbit.tTY=BASE_Y+(f-22)*FLOOR_H+FLOOR_H*0.6;orbit.tDist=46;orbit.tPhi=1.22;
 }
 
-/* ===== UI: панель этажа, рельсы ===== */
+/* ===== UI ===== */
 let curF=28;
 function drawRail(){
  document.getElementById("rail").innerHTML=FLOORS.map(o=>`<span class="${o.f===curF?"cur":""}" onclick="goFloor(${o.f},true)">${o.f}</span>`).join("");
@@ -495,73 +528,69 @@ window.goFloor=goFloor;window.pickFlat=pickFlat;
 
 /* ===== время суток ===== */
 const PAL={
- night:{top:0x0a1226,mid:0x14203c,bot:0x0c1018,sunI:0,sunC:0x8fb0ff,glassE:1.35,cityE:1.2,star:0.85,exp:1.0,water:0x0d1622,hemiI:0.25},
- dawn:{top:0x2b4a76,mid:0xd98d5f,bot:0x1a1620,sunI:1.1,sunC:0xffb27a,glassE:0.6,cityE:0.5,star:0.2,exp:1.05,water:0x1c2a3c,hemiI:0.5},
- day:{top:0x3f7ec2,mid:0xbcd7ea,bot:0x253344,sunI:2.6,sunC:0xfff2dc,glassE:0,cityE:0,star:0,exp:1.08,water:0x1d3a52,hemiI:0.85},
- dusk:{top:0x1e3252,mid:0xe08a4e,bot:0x141019,sunI:1.6,sunC:0xff9d55,glassE:0.7,cityE:0.7,star:0.25,exp:1.06,water:0x182338,hemiI:0.45}
+ night:{top:0x0a1226,mid:0x14203c,bot:0x0a0d14,sunI:0,sunC:0x8fb0ff,glassE:1.5,cityE:1.3,star:.9,exp:.95,water:0x0d1622,cloudA:.12,cloudC:0x1a2438,fog:0x0c1119,hemiI:.28},
+ dawn:{top:0x2b4a76,mid:0xd98d5f,bot:0x1a1620,sunI:1.4,sunC:0xffb27a,glassE:.5,cityE:.45,star:.1,exp:1.06,water:0x24384e,cloudA:.6,cloudC:0xf0a887,fog:0x35304a,hemiI:.55},
+ day:{top:0x3f7ec2,mid:0xbcd7ea,bot:0x253344,sunI:3.0,sunC:0xfff2dc,glassE:0,cityE:0,star:0,exp:1.1,water:0x1d3a52,cloudA:.5,cloudC:0xffffff,fog:0x8fa8c4,hemiI:.9},
+ dusk:{top:0x1e3252,mid:0xe08a4e,bot:0x141019,sunI:2.1,sunC:0xff9d55,glassE:.65,cityE:.7,star:.2,exp:1.08,water:0x1c2a3e,cloudA:.65,cloudC:0xf2b48a,fog:0x4a3550,hemiI:.5}
 };
 const lerpC=(a,b,t)=>new THREE.Color(a).lerp(new THREE.Color(b),t);
-function mixPal(t){ // t=часы 0..24
- const seg=(h,a,b)=>Math.max(0,Math.min(1,(h-a)/(b-a)));
- let k;
- if(t<5)k={name:"night",w:1};
- else if(t<7.5){const w=1-seg(t,5,7.5);k={name:"night",w,alt:"dawn"}}
- else if(t<9){const w=seg(t,7.5,9);k={name:"dawn",w,alt:"day"}}
- else if(t<17)k={name:"day",w:1};
- else if(t<19.5){const w=1-seg(t,17,19.5);k={name:"day",w,alt:"dusk"}}
- else if(t<21.5){const w=1-seg(t,19.5,21.5);k={name:"dusk",w,alt:"night"}}
- else k={name:"night",w:1};
- return k;
+const seg=(h,a,b)=>Math.max(0,Math.min(1,(h-a)/(b-a)));
+function mixPal(t){
+ if(t<5)return{name:"night",w:1};
+ if(t<7.5)return{name:"night",w:1-seg(t,5,7.5),alt:"dawn"};
+ if(t<9.5)return{name:"dawn",w:seg(t,7.5,9.5),alt:"day"};
+ if(t<17)return{name:"day",w:1};
+ if(t<19.5)return{name:"day",w:1-seg(t,17,19.5),alt:"dusk"};
+ if(t<21.5)return{name:"dusk",w:1-seg(t,19.5,21.5),alt:"night"};
+ return{name:"night",w:1};
 }
 const tr=document.getElementById("timeRange");
 function updTime(){
  const t=+tr.value/60;
- const h=Math.floor(t),m=Math.round((t-h)*60);
- document.getElementById("timeLabel").textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
- const k=mixPal(t);
- const A=PAL[k.name],B=k.alt?PAL[k.alt]:A;
- const w=k.alt?k.w:0;
+ document.getElementById("timeLabel").textContent=String(Math.floor(t)).padStart(2,"0")+":"+String(Math.floor((t%1)*60)).padStart(2,"0");
+ const k=mixPal(t),A=PAL[k.name],B=k.alt?PAL[k.alt]:A,w=k.alt?k.w:0;
+ const L=(x)=>A[x]+(B[x]-A[x])*w;
  skyMat.uniforms.topC.value.copy(lerpC(A.top,B.top,w));
  skyMat.uniforms.midC.value.copy(lerpC(A.mid,B.mid,w));
  skyMat.uniforms.botC.value.copy(lerpC(A.bot,B.bot,w));
- sun.intensity=A.sunI+(B.sunI-A.sunI)*w;
- sun.color.copy(lerpC(A.sunC,B.sunC,w));
+ skyMat.uniforms.cloudC.value.copy(lerpC(A.cloudC,B.cloudC,w));
+ skyMat.uniforms.cloudA.value=L("cloudA");
  const sa=(t-6)/24*Math.PI*2;
- sun.position.set(Math.cos(sa)*120,Math.max(-30,Math.sin(sa)*90),40);
- glassMat.emissiveIntensity=A.glassE+(B.glassE-A.glassE)*w;
- cityMat.emissiveIntensity=A.cityE+(B.cityE-A.cityE)*w;
- starMat.opacity=A.star+(B.star-A.star)*w;
- renderer.toneMappingExposure=A.exp+(B.exp-A.exp)*w;
- water.material.color.copy(lerpC(A.water,B.water,w));
- hemi.intensity=A.hemiI+(B.hemiI-A.hemiI)*w;
+ const sd=new THREE.Vector3(Math.cos(sa)*1,Math.sin(sa)*1,0.42).normalize();
+ skyMat.uniforms.sunDir.value.copy(sd);
+ sun.intensity=L("sunI");
+ sun.color.copy(lerpC(A.sunC,B.sunC,w));
+ sun.position.set(Math.cos(sa)*130,Math.max(6,Math.sin(sa)*95),60);
+ glassMat.emissiveIntensity=L("glassE");
+ cityMat.emissiveIntensity=L("cityE");
+ starMat.opacity=L("star");
+ renderer.toneMappingExposure=L("exp");
+ waterMat.color.copy(lerpC(A.water,B.water,w));
+ scene.fog.color.copy(lerpC(A.fog,B.fog,w));
+ hemi.intensity=L("hemiI");
 }
 tr.addEventListener("input",updTime);updTime();
 
-/* ===== резайз и анимация ===== */
+/* ===== резайз, анимация ===== */
 function resize(){
  const box=document.getElementById("scene").getBoundingClientRect();
  renderer.setSize(box.width,box.height,false);
+ composer.setSize(box.width,box.height);
  camera.aspect=box.width/box.height;camera.updateProjectionMatrix();
 }
 addEventListener("resize",resize);resize();
-
-/* медленный автоповорот, пока пользователь не трогал */
-let idle=true;
-canvas.addEventListener("pointerdown",()=>idle=false);
-
 const clock=new THREE.Clock();
 function tick(){
  requestAnimationFrame(tick);
  const dt=clock.getDelta();
- if(idle)orbit.tTheta+=dt*0.05;
- // лёгкое дыхание воды
- water.material.roughness=0.14+Math.sin(clock.elapsedTime*0.6)*0.02;
+ if(idle)orbit.tTheta+=dt*0.045;
  applyCam();
- renderer.render(scene,camera);
+ composer.render();
 }
 tick();
+setTimeout(()=>document.getElementById("loader").classList.add("off"),600);
 
-/* ===== тур по квартире (фото-интерьеры) ===== */
+/* ===== тур ===== */
 const ROOMS=[
  ["Гостиная","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80","Панорамная гостиная с окном в пол 4,2 м","Тёплый дуб, камень и приглушённый свет. Зона отдыха у окна с видом на реку — вечер тут не требует телевизора.",[[45,62,"Спальня"],[82,40,"Терраса"]]],
  ["Кухня","https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=80","Кухня-столовая с островом","Матовая столешница под камень, встроенная техника и остров на 4 персоны. Скрытая подсветка по контуру потолка.",[[30,66,"Гостиная"],[78,36,"Спальня"]]],
@@ -621,7 +650,6 @@ function sendReq(e){
 }
 window.sendReq=sendReq;
 
-/* ===== header + reveal ===== */
 addEventListener("scroll",()=>document.getElementById("hdr").classList.toggle("solid",scrollY>40));
 const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.2});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
