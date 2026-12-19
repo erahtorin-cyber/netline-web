@@ -86,6 +86,8 @@ header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bot
 .time-ctl b{font-variant-numeric:tabular-nums;font-size:13px;min-width:44px}
 .time-ctl small{color:var(--ink2);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 .time-hint{position:absolute;right:34px;bottom:28px;z-index:5;color:var(--ink2);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;text-align:right;pointer-events:none}
+.floor-hover{position:absolute;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,rgba(201,162,107,0),rgba(201,162,107,.3) 16%,rgba(201,162,107,.3) 84%,rgba(201,162,107,0));border-top:1px solid rgba(227,200,143,.85);border-bottom:1px solid rgba(227,200,143,.85);display:flex;align-items:center;justify-content:center}
+.floor-hover b{background:rgba(244,241,234,.94);padding:4px 12px;border-radius:100px;color:#1a1608;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;white-space:nowrap}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:5;color:var(--ink2);font-size:10px;letter-spacing:.3em;text-transform:uppercase;animation:float 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes float{50%{transform:translate(-50%,-8px)}}
 
@@ -196,6 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
   <div class="floor-panel" id="fp"></div>
   <div class="floor-rail" id="rail"></div>
+  <div class="floor-hover" id="fh"></div>
   <div class="time-ctl">
     <small>Время</small>
     <input type="range" id="timeRange" min="0" max="1439" value="1140">
@@ -324,6 +327,44 @@ function pickFlat(f,no){
 }
 window.goFloor=goFloor;window.pickFlat=pickFlat;window.closePanel=closePanel;window.closeTour=closeTour;window.drawRoom=drawRoom;
 
+/* ===== клик по фасаду: этаж -> интерьер ===== */
+const scene=document.getElementById("scene");
+const IW=1280,IH=768;                 // пропорции рендера
+const BW=[.335,.665], BY=[.14,.87];   // зона башни в картинке (x0,x1,y0,y1)
+let hoverF=null;
+function coverBox(){
+ const r=scene.getBoundingClientRect();
+ const scale=Math.max(r.width/IW,r.height/IH);
+ const w=IW*scale,h=IH*scale;
+ return {scale,offX:(r.width-w)/2,offY:(r.height-h)/2,w,h};
+}
+const fh=document.getElementById("fh");
+scene.addEventListener("mousemove",e=>{
+ const r=scene.getBoundingClientRect();
+ const cb=coverBox();
+ const px=e.clientX-r.left-cb.offX, py=e.clientY-r.top-cb.offY;
+ const fx=px/cb.w, fy=py/cb.h;
+ const inTower=fx>=BW[0]&&fx<=BW[1]&&fy>=BY[0]&&fy<=BY[1];
+ if(inTower){
+  const segH=(BY[1]-BY[0])/12;
+  const fl=Math.max(22,Math.min(33,33-Math.floor((fy-BY[0])/segH)));
+  hoverF=fl;
+  fh.style.left=(cb.offX+BW[0]*cb.w)+"px";
+  fh.style.width=((BW[1]-BW[0])*cb.w)+"px";
+  fh.style.top=(cb.offY+(BY[0]+(33-fl)*segH)*cb.h)+"px";
+  fh.style.height=(segH*cb.h)+"px";
+  fh.innerHTML=`<b>Этаж ${fl} · открыть интерьер</b>`;
+  fh.style.opacity=1;
+ }else{hoverF=null;fh.style.opacity=0}
+});
+scene.addEventListener("mouseleave",()=>{hoverF=null;fh.style.opacity=0});
+scene.addEventListener("click",e=>{
+ if(e.target.closest("button")||!hoverF)return;
+ const o=FLOORS.find(x=>x.f===hoverF);
+ const fl=o.list.find(x=>x.status!=="sold")||o.list[0];
+ pickFlat(o.f,fl.no);
+});
+
 /* ===== время суток: кроссфейд закат/ночь ===== */
 const tr=document.getElementById("timeRange");
 function updTime(){
@@ -342,7 +383,6 @@ function updTime(){
 tr.addEventListener("input",updTime);updTime();
 
 /* ===== параллакс камеры от мыши ===== */
-const scene=document.getElementById("scene");
 let tx=0,ty=0,cx=0,cy=0;
 scene.addEventListener("mousemove",e=>{
  const r=scene.getBoundingClientRect();
