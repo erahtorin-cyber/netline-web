@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<title>ORBIT STORE — демо NETLINE: интернет-магазин</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--panel:#151923;--panel2:#1c2130;--line:#2a3040;--ink:#eef1f7;--ink2:#9aa3b5;--acc:#5eead4;--acc2:#22d3ee;--red:#fb7185;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:auto;padding:0 22px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(13,15,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:26px;height:70px}
+.logo{font-family:'Unbounded',sans-serif;font-weight:900;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;color:#04211c;font-weight:900;font-size:15px}
+nav{display:flex;gap:22px;font-size:13.5px;color:var(--ink2);font-weight:600}
+nav a{position:relative;padding:4px 0;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.hsearch{margin-left:auto;flex:1;max-width:340px;position:relative}
+.hsearch input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 14px 11px 40px;font-family:inherit;font-size:13.5px;outline:none;transition:border-color .2s}
+.hsearch input:focus{border-color:var(--acc)}
+.hsearch input::placeholder{color:#5b6472}
+.hsearch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:#5b6472;fill:none;stroke-width:2}
+.cart-btn{position:relative;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13.5px;transition:.2s}
+.cart-btn:hover{border-color:var(--acc);color:var(--acc)}
+.cart-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cart-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--acc);color:#04211c;font-size:11px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.cart-count.on{transform:scale(1)}
+.cart-count.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.35)}}
+
+/* HERO */
+.hero{position:relative;padding:64px 0 56px;overflow:hidden}
+.hero:before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.13),transparent 62%);top:-260px;right:-120px;pointer-events:none}
+.hero:after{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.09),transparent 62%);bottom:-280px;left:-160px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.kicker:before{content:"";width:26px;height:2px;background:var(--acc)}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(34px,4.6vw,58px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink2);max-width:440px}
+.hero-cta{display:flex;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:13px;font-weight:800;font-size:14px;transition:.2s}
+.btn.fill{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#04211c}
+.btn.fill:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.line{border:1px solid var(--line);color:var(--ink)}
+.btn.line:hover{border-color:var(--acc);color:var(--acc)}
+.hero-stats{display:flex;gap:34px;margin-top:34px}
+.hstat b{display:block;font-family:'Unbounded',sans-serif;font-size:24px}
+.hstat small{color:var(--ink2);font-size:12px}
+.hero-media{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hero-media img{width:100%;height:420px;object-fit:cover}
+.hero-badge{position:absolute;left:18px;bottom:18px;background:rgba(13,15,20,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.hero-badge i{width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#04211c;font-weight:900}
+.hero-badge b{font-size:13px;display:block}
+.hero-badge small{color:var(--ink2);font-size:11.5px}
+
+/* CATALOG */
+.cat-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:34px 0 20px}
+.cat-head h2{font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 18px;border-radius:100px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink2);transition:.2s}
+.chip:hover{color:var(--ink);border-color:#3a4254}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#04211c}
+.sortbar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);margin-bottom:18px;flex-wrap:wrap}
+.sortbar select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s;animation:pop .4s backwards}
+.card:hover{transform:translateY(-5px);border-color:#3d475c}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.card .imgwrap{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:#202636}
+.card .imgwrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .imgwrap img{transform:scale(1.06)}
+.tagline{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:8px;background:rgba(13,15,20,.8);backdrop-filter:blur(6px)}
+.tag.hit{color:#fbbf24}.tag.new{color:var(--acc)}.tag.sale{color:var(--red)}
+.fav{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;background:rgba(13,15,20,.7);backdrop-filter:blur(6px);display:grid;place-items:center;transition:.2s}
+.fav svg{width:17px;height:17px;fill:none;stroke:#9aa3b5;stroke-width:2}
+.fav.on svg{fill:var(--red);stroke:var(--red)}
+.card-body{padding:16px 16px 18px}
+.card-body small{color:var(--ink2);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.card-body h3{font-size:15.5px;font-weight:800;margin:5px 0 8px;min-height:44px}
+.rate{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);margin-bottom:10px}
+.rate b{color:#fbbf24}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;font-size:17px}
+.price s{color:#5b6472;font-size:13px;font-weight:600;margin-left:7px}
+.addbtn{width:42px;height:42px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;transition:.2s;flex-shrink:0}
+.addbtn svg{width:19px;height:19px;stroke:var(--acc);stroke-width:2.2;fill:none;transition:.2s}
+.addbtn:hover{background:var(--acc);border-color:var(--acc)}
+.addbtn:hover svg{stroke:#04211c}
+.addbtn.done{background:var(--acc);border-color:var(--acc)}
+.addbtn.done svg{stroke:#04211c}
+.empty{padding:70px 20px;text-align:center;color:var(--ink2)}
+.empty b{display:block;font-size:19px;color:var(--ink);margin-bottom:8px;font-family:'Unbounded',sans-serif;font-weight:700}
+
+/* FEATURES strip */
+.strip{margin:70px 0 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.sitem{display:flex;gap:14px;align-items:center}
+.sitem i{width:46px;height:46px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.sitem i svg{width:21px;height:21px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.sitem b{display:block;font-size:14px}
+.sitem small{color:var(--ink2);font-size:12px}
+
+/* CTA */
+.cta{padding:74px 0;text-align:center;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.1),transparent 60%);top:-350px;left:50%;transform:translateX(-50%);pointer-events:none}
+.cta h2{font-family:'Unbounded',sans-serif;font-size:clamp(26px,3.6vw,44px);letter-spacing:-.02em;margin-bottom:14px}
+.cta p{color:var(--ink2);max-width:520px;margin:0 auto 28px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.back{color:#7b8494;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.demo-note{font-size:11px;opacity:.55;margin-top:10px}
+
+/* CART DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(5,7,10,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:95;transform:translateX(105%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.d-head b{font-family:'Unbounded',sans-serif;font-size:16px}
+.d-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;transition:.2s}
+.d-close:hover{border-color:var(--red);color:var(--red)}
+.d-items{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px}
+.d-empty{margin:auto;text-align:center;color:var(--ink2)}
+.d-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px}
+.d-item img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.d-item b{font-size:13.5px;display:block}
+.d-item small{color:var(--ink2);font-size:12px}
+.d-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.d-qty button{width:26px;height:26px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-weight:800;transition:.15s}
+.d-qty button:hover{border-color:var(--acc);color:var(--acc)}
+.d-qty span{min-width:18px;text-align:center;font-weight:800;font-size:13.5px}
+.d-item .rm{color:#5b6472;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.d-item .rm:hover{color:var(--red)}
+.d-foot{padding:18px 22px;border-top:1px solid var(--line)}
+.d-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px;color:var(--ink2)}
+.d-total b{font-size:22px;color:var(--ink);font-family:'Unbounded',sans-serif}
+.d-foot .btn{width:100%}
+.promo{display:flex;gap:8px;margin-bottom:12px}
+.promo input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-family:inherit;font-size:13px;outline:none}
+.promo button{padding:0 16px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:12.5px}
+.promo button:hover{border-color:var(--acc);color:var(--acc)}
+.d-promo-ok{color:var(--acc);font-size:12px;margin-bottom:10px;display:none}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s}
+.modal.on{opacity:1;pointer-events:auto}
+.m-box{background:var(--panel);border:1px solid var(--line);border-radius:22px;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(16px) scale(.98);transition:.25s}
+.modal.on .m-box{transform:none}
+.m-grid{display:grid;grid-template-columns:1fr 1fr}
+.m-grid img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.m-info{padding:28px}
+.m-info small{color:var(--acc);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.m-info h3{font-family:'Unbounded',sans-serif;font-size:22px;margin:8px 0 12px}
+.m-info p{color:var(--ink2);font-size:13.5px;margin-bottom:16px}
+.m-specs{border-top:1px solid var(--line);margin-bottom:18px}
+.m-specs div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.m-specs span{color:var(--ink2)}
+.m-foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.m-price{font-family:'Unbounded',sans-serif;font-size:21px}
+.m-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(13,15,20,.8);color:#fff;font-size:15px;z-index:2}
+.m-wrap{position:relative}
+
+/* TOAST */
+.toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--acc);color:#04211c;font-weight:800;font-size:13.5px;padding:12px 22px;border-radius:100px;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:tin .3s}
+@keyframes tin{from{opacity:0;transform:translateY(14px)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:.6s}
+.rv.show{opacity:1;transform:none}
+
+@media(max-width:1020px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .hero .wrap{grid-template-columns:1fr}
+ .m-grid{grid-template-columns:1fr}
+ nav{display:none}
+}
+@media(max-width:640px){
+ .grid{grid-template-columns:1fr}
+ .hsearch{display:none}
+ .strip .wrap{grid-template-columns:1fr}
+ .hero-stats{gap:20px}
+ .hero-media img{height:260px}
+ .hero-cta{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#"><i>O</i>ORBIT</a>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#delivery">Доставка</a>
+      <a href="#support">Поддержка</a>
+    </nav>
+    <div class="hsearch">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Поиск по каталогу…">
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 12H7.2L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      Корзина
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Новая коллекция 2026</span>
+      <h1>Техника, которая <em>работает за тебя</em></h1>
+      <p>Аудио, умный дом, зарядки и роботы-помощники. Официальная гарантия, доставка по городу за 2 часа, рассрочка 0%.</p>
+      <div class="hero-cta">
+        <a class="btn fill" href="#catalog">Смотреть каталог</a>
+        <a class="btn line" href="#delivery">Условия доставки</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>12 400+</b><small>довольных покупателей</small></div>
+        <div class="hstat"><b>4.9</b><small>рейтинг по 2 100 отзывам</small></div>
+        <div class="hstat"><b>2 ч</b><small>средняя доставка</small></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=900&q=80" alt="Гаджеты ORBIT">
+      <div class="hero-badge"><i>−20%</i><div><b>На беспроводные наушники</b><small>до конца недели</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" class="wrap">
+  <div class="cat-head">
+    <h2>Каталог</h2>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="sortbar">
+    <span>Сортировка:</span>
+    <select id="sort" onchange="render()">
+      <option value="pop">Популярные</option>
+      <option value="asc">Цена: по возрастанию</option>
+      <option value="desc">Цена: по убыванию</option>
+      <option value="rate">По рейтингу</option>
+    </select>
+    <span id="cnt"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="strip" id="delivery">
+  <div class="wrap">
+    <div class="sitem"><i><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></i><div><b>Доставка 2 часа</b><small>по городу — бесплатно от 3 000 ₽</small></div></div>
+    <div class="sitem"><i><svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 5 8 8 8 8s8-3 8-8V7z"/></svg></i><div><b>Гарантия 2 года</b><small>официальные поставки</small></div></div>
+    <div class="sitem"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10h3l2 2v6h-5"/></svg></i><div><b>Рассрочка 0%</b><small>на 6 и 12 месяцев</small></div></div>
+    <div class="sitem"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></i><div><b>Возврат 14 дней</b><small>без лишних вопросов</small></div></div>
+  </div>
+</div>
+
+<section class="cta" id="support">
+  <div class="wrap">
+    <h2>Не нашли нужное?</h2>
+    <p>Напишите нам — найдём, привезём под заказ и подберём под бюджет. Отвечаем в течение 10 минут.</p>
+    <a class="btn fill" href="#">Написать в поддержку</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 ORBIT STORE — демоверсия интернет-магазина от NETLINE</div>
+    <div><a class="back" href="https://netline26.github.io/">← на сайт NETLINE</a><div class="demo-note">Демо-концепт, товары и бренды вымышлены</div></div>
+  </div>
+</footer>
+
+<!-- корзина -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer">
+  <div class="d-head"><b>Корзина</b><button class="d-close" onclick="closeAll()">✕</button></div>
+  <div class="d-items" id="dItems"></div>
+  <div class="d-foot">
+    <div class="promo">
+      <input id="promo" placeholder="Промокод (попробуйте NETLINE10)">
+      <button onclick="applyPromo()">ОК</button>
+    </div>
+    <div class="d-promo-ok" id="promoOk">✓ Промокод применён: −10%</div>
+    <div class="d-total"><span>Итого</span><b id="dTotal">0 ₽</b></div>
+    <button class="btn fill" onclick="checkout()">Оформить заказ</button>
+  </div>
+</aside>
+
+<!-- карточка товара -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="m-box"><div class="m-wrap" id="mWrap"></div></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+const PRODUCTS=[
+ {id:1,c:"Аудио",n:"Наушники ORBIT Air Pro",d:"Активное шумоподавление, 36 часов работы, молниеносное подключение к двум устройствам.",p:12990,s:15990,r:4.9,t:["hit"],img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",sp:[["Шумоподавление","до −42 дБ"],["Автономность","36 ч"],["Вес","228 г"]]},
+ {id:2,c:"Аудио",n:"Колонка ORBIT Boom 360",d:"Круговой звук 360°, защита IP67, 20 часов без подзарядки. Держит уличные вечеринки.",p:6990,r:4.8,t:["new"],img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",sp:[["Мощность","40 Вт"],["Защита","IP67"],["Автономность","20 ч"]]},
+ {id:3,c:"Умный дом",n:"Робот-пылесос ORBIT V9",d:"Лидар-навигация, влажная уборка, автоматическая станция самоочистки.",p:44990,s:51990,r:4.9,t:["hit"],img:"https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80",sp:[["Тяга","5 200 Па"],["Бак","300 мл"],["Станция","самоочистка"]]},
+ {id:4,c:"Умный дом",n:"Камера ORBIT Eye 2K",d:"Обзор 360°, ночное зрение, детектор движения, запись в облако.",p:5490,r:4.7,t:[],img:"https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80",sp:[["Разрешение","2K"],["Обзор","360°"],["Wi-Fi","2.4/5 ГГц"]]},
+ {id:5,c:"Зарядка",n:"Зарядка ORBIT Quad 65W",d:"Четыре порта: два USB-C PD и два USB-A. Заряжает ноутбук, телефон, часы и планшет одновременно.",p:3490,s:4290,r:4.8,t:["sale"],img:"https://images.unsplash.com/photo-1591290619762-d5a561c3a1cd?auto=format&fit=crop&w=600&q=80",sp:[["Мощность","65 Вт"],["Порты","2×USB-C, 2×USB-A"],["Габариты","66×66×30 мм"]]},
+ {id:6,c:"Зарядка",n:"Павербанк ORBIT Mega 20K",d:"20 000 мА·ч, быстрая зарядка 30 Вт, цифровой дисплей заряда.",p:4290,r:4.6,t:[],img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80",sp:[["Ёмкость","20 000 мА·ч"],["Мощность","30 Вт"],["Дисплей","есть"]]},
+ {id:7,c:"Аудио",n:"Наушники ORBIT Studio Max",d:"Студийный звук, 60 часов автономности, амбушюры из мягкой кожи.",p:18990,r:4.9,t:[],img:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80",sp:[["Автономность","60 ч"],["Частоты","5 Гц–40 кГц"],["Вес","265 г"]]},
+ {id:8,c:"Умный дом",n:"Лампа ORBIT Glow Smart",d:"16 млн цветов, сценарии освещения, управление голосом и с телефона.",p:2190,s:2790,r:4.5,t:["sale"],img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",sp:[["Яркость","1 100 лм"],["Цвета","16 млн"],["Управление","Wi-Fi, голос"]]},
+ {id:9,c:"Гаджеты",n:"Часы ORBIT Time X",d:"AMOLED-экран 1.9\", пульс, SpO2, 14 дней работы, 100+ спортивных режимов.",p:11990,r:4.7,t:["new"],img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",sp:[["Экран","AMOLED 1.9\""],["Автономность","14 дней"],["Защита","5 ATM"]]},
+ {id:10,c:"Гаджеты",n:"Мышь ORBIT Glide Pro",d:"Беспроводная мышь 26 000 DPI, магниевый корпус 79 г, 90 дней от одного заряда.",p:6990,r:4.8,t:[],img:"https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80",sp:[["DPI","26 000"],["Вес","79 г"],["Автономность","90 дней"]]},
+ {id:11,c:"Гаджеты",n:"Клавиатура ORBIT Type 75",d:"Механическая, hot-swap переключатели, RGB, алюминиевый корпус.",p:9990,s:12490,r:4.9,t:["hit"],img:"https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80",sp:[["Формат","75%"],["Switches","hot-swap"],["Подсветка","RGB"]]},
+ {id:12,c:"Умный дом",n:"Увлажнитель ORBIT Mist",d:"6 литров, авто-режим по датчику влажности, тихий 28 дБ, подсветка.",p:5790,r:4.6,t:[],img:"https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80",sp:[["Бак","6 л"],["Шум","28 дБ"],["Авто-режим","есть"]]}
+];
+const CATS=["Все","Аудио","Умный дом","Зарядка","Гаджеты"];
+let cart=JSON.parse(localStorage.getItem("orbit-cart")||"{}");
+let promo=false, cat="Все";
+
+const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+
+function renderChips(){
+ document.getElementById("chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" onclick="setCat(\'${c}\')">${c}</button>`).join("");
+}
+function setCat(c){cat=c;renderChips();render()}
+function filtered(){
+ let list=PRODUCTS.filter(p=>cat==="Все"||p.c===cat);
+ const q=(document.getElementById("q").value||"").trim().toLowerCase();
+ if(q)list=list.filter(p=>(p.n+" "+p.c+" "+p.d).toLowerCase().includes(q));
+ const s=document.getElementById("sort").value;
+ if(s==="asc")list.sort((a,b)=>a.p-b.p);
+ if(s==="desc")list.sort((a,b)=>b.p-a.p);
+ if(s==="rate")list.sort((a,b)=>b.r-a.r);
+ if(s==="pop")list.sort((a,b)=>(b.t.includes("hit")?1:0)-(a.t.includes("hit")?1:0));
+ return list;
+}
+function render(){
+ const list=filtered();
+ document.getElementById("cnt").textContent=`${list.length} товаров`;
+ const g=document.getElementById("grid");
+ if(!list.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><b>Ничего не нашлось</b>Попробуйте другой запрос или сбросьте фильтры</div>`;return}
+ g.innerHTML=list.map((p,i)=>`
+ <div class="card rv" style="animation-delay:${i*45}ms">
+  <div class="imgwrap">
+    <img src="${p.img}" alt="${p.n}" loading="lazy">
+    <div class="tagline">${p.t.map(t=>`<span class="tag ${t}">${t==="hit"?"Хит":t==="new"?"Новинка":"Скидка"}</span>`).join("")}</div>
+    <button class="fav" id="fav${p.id}" onclick="toggleFav(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M12 21c-6-4.7-9-8.2-9-11.5A5 5 0 0 1 12 7a5 5 0 0 1 9 2.5C21 12.8 18 16.3 12 21Z"/></svg></button>
+  </div>
+  <div class="card-body">
+    <small>${p.c}</small>
+    <h3 onclick="openProduct(${p.id})" style="cursor:pointer">${p.n}</h3>
+    <div class="rate"><b>★ ${p.r}</b>· 100+ отзывов</div>
+    <div class="price-row">
+      <div class="price">${fmt(p.p)}${p.s?`<s>${fmt(p.s)}</s>`:""}</div>
+      <button class="addbtn" id="add${p.id}" onclick="add(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+  </div>
+ </div>`).join("");
+ requestAnimationFrame(()=>document.querySelectorAll("#grid .rv").forEach((el,i)=>setTimeout(()=>el.classList.add("show"),i*60)));
+}
+function toggleFav(id,e){e.stopPropagation();const b=document.getElementById("fav"+id);b.classList.toggle("on");toast(b.classList.contains("on")?"Добавлено в избранное":"Убрано из избранного")}
+function add(id,e){
+ if(e)e.stopPropagation();
+ cart[id]=(cart[id]||0)+1;saveCart();
+ const b=document.getElementById("add"+id);
+ if(b){b.classList.add("done");b.innerHTML='<svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>';setTimeout(()=>{b.classList.remove("done");b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'},900)}
+ toast(byId(id).n+" — в корзине");
+}
+function saveCart(){
+ localStorage.setItem("orbit-cart",JSON.stringify(cart));
+ const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ const c=document.getElementById("cartCount");
+ c.textContent=n;c.classList.toggle("on",n>0);
+ c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");
+ renderDrawer();
+}
+function sum(){return Object.entries(cart).reduce((s,[id,q])=>s+byId(+id).p*q,0)}
+function renderDrawer(){
+ const box=document.getElementById("dItems");
+ const ids=Object.keys(cart);
+ if(!ids.length){box.innerHTML=`<div class="d-empty"><b style="display:block;margin-bottom:8px">Корзина пуста</b>Добавьте товары из каталога</div>`;document.getElementById("dTotal").textContent="0 ₽";return}
+ box.innerHTML=ids.map(id=>{const p=byId(+id);return`
+  <div class="d-item">
+    <img src="${p.img}" alt="">
+    <div><b>${p.n}</b><small>${fmt(p.p)}${p.s?` · было ${fmt(p.s)}`:""}</small>
+      <div class="d-qty"><button onclick="qty(${id},-1)">−</button><span>${cart[id]}</span><button onclick="qty(${id},1)">+</button></div>
+    </div>
+    <div style="text-align:right"><b>${fmt(p.p*cart[id])}</b><br><a class="rm" onclick="qty(${id},-cart[id])">убрать</a></div>
+  </div>`}).join("");
+ let t=sum();if(promo)t=Math.round(t*.9);
+ document.getElementById("dTotal").textContent=fmt(t);
+}
+function qty(id,d){
+ if(!cart[id])return;
+ cart[id]+=d;if(cart[id]<=0)delete cart[id];
+ saveCart();
+}
+function openCart(){saveCart();document.getElementById("drawer").classList.add("on");document.getElementById("overlay").classList.add("on");document.body.style.overflow="hidden"}
+function applyPromo(){
+ const v=document.getElementById("promo").value.trim().toUpperCase();
+ if(v==="NETLINE10"){promo=true;document.getElementById("promoOk").style.display="block";renderDrawer();toast("Промокод применён: −10%")}
+ else toast("Такого промокода нет");
+}
+function checkout(){
+ if(!Object.keys(cart).length){toast("Сначала добавьте товары в корзину");return}
+ document.getElementById("drawer").classList.remove("on");document.getElementById("overlay").classList.remove("on");
+ document.body.style.overflow="";
+ cart={};saveCart();
+ document.getElementById("promo").value="";document.getElementById("promoOk").style.display="none";
+ toast("Заказ оформлен! Это демо — оплата не пройдёт 🙂");
+}
+function openProduct(id){
+ const p=byId(id);
+ document.getElementById("mWrap").innerHTML=`
+  <button class="m-close" onclick="closeModal()">✕</button>
+  <div class="m-grid">
+    <img src="${p.img}" alt="${p.n}">
+    <div class="m-info">
+      <small>${p.c}</small><h3>${p.n}</h3><p>${p.d}</p>
+      <div class="m-specs">${p.sp.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join("")}</div>
+      <div class="m-foot"><div class="m-price">${fmt(p.p)}</div><button class="btn fill" onclick="add(${p.id});closeModal()">В корзину</button></div>
+    </div>
+  </div>`;
+ document.getElementById("modal").classList.add("on");document.body.style.overflow="hidden";
+}
+function closeModal(){document.getElementById("modal").classList.remove("on");document.body.style.overflow=""}
+function closeAll(){document.getElementById("drawer").classList.remove("on");document.getElementById("overlay").classList.remove("on");document.body.style.overflow=""}
+function toast(t){const b=document.createElement("div");b.className="toast";b.textContent=t;document.getElementById("toasts").appendChild(b);setTimeout(()=>b.remove(),2600)}
+document.getElementById("q").addEventListener("input",render);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+renderChips();render();saveCart();
+</script>
+</body>
+</html>
