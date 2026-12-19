@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<title>CELESTE TOWERS — демо NETLINE: интерактивная презентация ЖК</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0a0c10; --ink:#f4f1ea; --ink2:#a89f92; --gold:#c9a26b; --gold2:#e3c88f;
+ --panel:rgba(16,19,26,.82); --line:rgba(244,241,234,.12); --glass:rgba(255,255,255,.04);
+ --day:0; --night:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:14.5px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1280px;margin:auto;padding:0 24px}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif;letter-spacing:.01em;font-weight:500}
+
+/* ===== HEADER ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:78px;padding:0 34px;gap:20px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.22em;font-weight:600}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand small{font-size:9.5px;letter-spacing:.3em;color:var(--ink2);text-transform:uppercase}
+nav{display:flex;gap:30px;font-size:12.5px;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+nav a{padding:6px 0;position:relative;transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.25s}
+nav a:hover:after{width:100%}
+.hcta{border:1px solid var(--gold);color:var(--gold);padding:11px 24px;font-size:12px;letter-spacing:.12em;font-weight:700;transition:.25s;text-transform:uppercase;white-space:nowrap}
+.hcta:hover{background:var(--gold);color:#0a0c10}
+header.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hero .sky{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1800&q=80') center/cover}
+.hero .sky-night{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=80') center/cover;opacity:var(--night)}
+.hero .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.55),rgba(10,12,16,.15) 40%,rgba(10,12,16,.85) 92%)}
+.hero .inner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px}
+.hero .kicker{font-size:11px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;font-weight:600}
+.hero h1{font-size:clamp(44px,7.4vw,104px);line-height:1.04;margin:18px 0 20px;max-width:880px}
+.hero h1 i{font-style:italic;color:var(--gold2)}
+.hero p{max-width:460px;color:var(--ink2);font-size:15px}
+.hero .btn{margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 38px;border-radius:100px;font-size:13px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;transition:.25s}
+.btn.gold{background:var(--gold);color:#0a0c10}
+.btn.gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.line{border:1px solid var(--line);color:var(--ink)}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+/* вертикальный селектор этажей на hero */
+.floor-rail{position:absolute;right:34px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px}
+.floor-rail:before,.floor-rail:after{content:"";width:1px;height:44px;background:linear-gradient(var(--transparent),var(--gold))}
+.floor-rail:before{background:linear-gradient(transparent,var(--gold))}
+.floor-rail:after{background:linear-gradient(var(--gold),transparent)}
+.floor-rail span{font-size:11.5px;color:var(--ink2);cursor:pointer;padding:5px 9px;border-radius:50%;transition:.2s;font-weight:600}
+.floor-rail span:hover{color:var(--ink)}
+.floor-rail span.cur{color:#0a0c10;background:var(--gold)}
+/* часы времени суток */
+.time-ctl{position:absolute;left:34px;bottom:30px;z-index:5;display:flex;align-items:center;gap:14px}
+.time-ctl svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.8}
+.time-ctl input[type=range]{width:170px;accent-color:var(--gold)}
+.time-ctl b{font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.1em;min-width:46px}
+.time-ctl small{color:var(--ink2);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+/* скролл-хинт */
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:5;color:var(--ink2);font-size:10px;letter-spacing:.3em;text-transform:uppercase;animation:float 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-50%,-8px)}}
+.scroll-hint:before{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);margin:0 auto 10px}
+
+/* ===== ЗДАНИЕ: интерактивный подъём ===== */
+.building-sec{position:relative;padding:90px 0 100px;overflow:hidden}
+.building-sec:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 20%,rgba(201,162,107,.07),transparent 70%)}
+.b-head{text-align:center;margin-bottom:40px}
+.b-head small{color:var(--gold);font-size:11px;letter-spacing:.36em;text-transform:uppercase;font-weight:600}
+.b-head h2{font-size:clamp(30px,4.6vw,56px);margin-top:12px}
+.b-head p{color:var(--ink2);max-width:520px;margin:10px auto 0}
+.b-scene{position:relative;display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:40px;align-items:center;max-width:1180px;margin:auto;padding:0 24px}
+/* панель этажа */
+.floor-panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:8px;padding:26px;min-height:480px;transition:.3s}
+.fp-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.fp-head h3{font-family:'Cormorant Garamond',serif;font-size:26px}
+.fp-head small{color:var(--ink2);font-size:12px}
+.fp-meta{display:flex;gap:20px;margin-bottom:18px;font-size:12.5px;color:var(--ink2)}
+.fp-meta b{color:var(--ink)}
+.flats{display:flex;flex-direction:column;gap:8px}
+.flat{display:grid;grid-template-columns:56px 1fr auto auto;gap:12px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;transition:.2s}
+.flat:hover{border-color:var(--gold);background:rgba(201,162,107,.06)}
+.flat.sel{border-color:var(--gold);background:rgba(201,162,107,.12)}
+.flat .no{font-weight:800;font-size:15px}
+.flat .area{color:var(--ink2);font-size:12.5px}
+.flat .price{font-weight:800;white-space:nowrap;font-size:13.5px}
+.st{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:4px 9px;border-radius:100px}
+.st.free{color:#7fd6a4;background:rgba(127,214,164,.12)}
+.st.hold{color:var(--gold2);background:rgba(201,162,107,.14)}
+.st.sold{color:#e08585;background:rgba(224,133,133,.1)}
+.flat.sold{opacity:.45;cursor:not-allowed}
+.fp-actions{margin-top:18px;display:flex;gap:10px}
+.fp-actions .btn{flex:1;padding:13px}
+/* 3D-башня */
+.tower-zone{position:relative;user-select:none;touch-action:none}
+.tower-stage{perspective:1300px;height:560px;display:flex;align-items:center;justify-content:center}
+.tower{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.25,.8,.3,1)}
+.tfloor{position:relative;width:250px;height:19px;margin:0 auto 3px;
+ background:linear-gradient(100deg,#1c212e,#2a3242 40%,#39455c 60%,#1c212e);border-radius:3px;cursor:pointer;transition:background .15s,box-shadow .2s}
+.tfloor:before{content:"";position:absolute;inset:0;border-radius:3px;
+ background:repeating-linear-gradient(90deg,rgba(244,234,204,.0) 0 6px,rgba(244,234,204,.28) 6px 16px,rgba(244,234,204,0) 16px 26px);
+ opacity:.5;transition:.2s}
+.tfloor:hover{background:linear-gradient(100deg,#2a3140,#3d4a62 40%,#526180 60%,#2a3140)}
+.tfloor.sel{background:linear-gradient(100deg,#6d5424,#c9a26b 40%,#e3c88f 60%,#6d5424)}
+.tfloor.sel:before{opacity:1}
+.tfloor .fn{position:absolute;right:-34px;top:50%;transform:translateY(-50%) rotateY(90deg);font-size:10px;color:var(--ink2)}
+.t-floor-label{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:44px;color:rgba(244,241,234,.1);pointer-events:none}
+.t-hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);color:var(--ink2);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+/* стат-полоска */
+.floor-count{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;max-height:420px;overflow:hidden;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.floor-count span{font-size:11.5px;color:var(--ink2);text-align:center;cursor:pointer;transition:.2s;font-variant-numeric:tabular-nums}
+.floor-count span.cur{color:var(--gold);font-weight:800;font-size:13px}
+
+/* ===== ТУР ПО КВАРТИРЕ ===== */
+.tour{position:relative;height:100vh;min-height:600px;overflow:hidden;display:none}
+.tour.on{display:block}
+.tour .t-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .6s, filter .6s}
+.tour .t-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.72),rgba(10,12,16,.12) 34%,rgba(10,12,16,.9) 88%);transition:.5s}
+.tour.night .t-bg{filter:brightness(.45) saturate(.8) sepia(.18) hue-rotate(-14deg)}
+.tour .t-room-nav{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.room-tab{padding:9px 18px;border-radius:100px;background:rgba(10,12,16,.55);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:12px;color:var(--ink2);transition:.2s}
+.room-tab:hover{color:var(--ink)}
+.room-tab.on{background:var(--gold);border-color:var(--gold);color:#0a0c10;font-weight:700}
+.tour .t-title{position:absolute;left:44px;bottom:96px;z-index:5}
+.tour .t-title small{color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.tour .t-title h3{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.6vw,54px);margin-top:6px}
+.tour .t-title p{color:var(--ink2);max-width:380px;font-size:13.5px;margin-top:8px}
+.tour .t-back{position:absolute;left:34px;top:96px;z-index:5}
+.tour .t-light{position:absolute;right:34px;bottom:30px;z-index:5;display:flex;align-items:center;gap:12px;background:rgba(10,12,16,.5);backdrop-filter:blur(8px);padding:10px 16px;border-radius:100px;border:1px solid var(--line)}
+.tour .t-light input{width:130px;accent-color:var(--gold)}
+.tour .t-light b{font-variant-numeric:tabular-nums;font-size:12.5px;min-width:40px}
+.tour .t-light small{color:var(--ink2);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.tour .t-next{position:absolute;right:34px;bottom:96px;z-index:5}
+.tour .t-price-chip{position:absolute;right:34px;top:96px;z-index:5;text-align:right;background:rgba(10,12,16,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.tour .t-price-chip b{font-family:'Cormorant Garamond',serif;font-size:24px;display:block}
+.tour .t-price-chip small{color:var(--ink2);font-size:11px;letter-spacing:.1em}
+.pin{position:absolute;z-index:4;display:flex;align-items:center;gap:8px;background:rgba(10,12,16,.6);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:100px;padding:7px 14px 7px 7px;font-size:12px;color:var(--ink);transition:.2s;animation:pulse 2.4s infinite}
+.pin:hover{border-color:var(--gold);background:rgba(201,162,107,.2)}
+.pin i{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#0a0c10;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,107,.35)}50%{box-shadow:0 0 0 9px rgba(201,162,107,0)}}
+
+/* ===== О ПРОЕКТЕ ===== */
+.about-sec{padding:90px 0}
+.a-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.a-grid img{border-radius:6px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.a-grid small{color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.a-grid h2{font-size:clamp(26px,3.6vw,42px);margin:12px 0 16px}
+.a-grid p{color:var(--ink2);margin-bottom:12px}
+.a-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.a-fact{background:var(--bg);padding:20px}
+.a-fact b{font-family:'Cormorant Garamond',serif;font-size:26px;display:block;color:var(--gold2)}
+.a-fact small{color:var(--ink2);font-size:12px}
+
+/* ===== ФОРМА ===== */
+.form-sec{padding:80px 0 90px}
+.f-box{max-width:660px;margin:auto;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:8px;padding:46px;text-align:center}
+.f-box h2{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px}
+.f-box>p{color:var(--ink2);margin-bottom:26px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.fgrid .full{grid-column:1/-1}
+.field label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:4px;padding:13px 14px;color:var(--ink);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.fgrid .btn{grid-column:1/-1;margin-top:8px}
+.fok{display:none;background:rgba(201,162,107,.12);border:1px solid var(--gold);border-radius:4px;padding:14px;margin-top:16px;font-size:13.5px}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:12.5px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.back{color:var(--ink2);font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.back:hover{color:var(--gold)}
+.demo-note{font-size:11px;opacity:.55}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:.7s}
+.rv.show{opacity:1;transform:none}
+
+@media(max-width:960px){
+ nav{display:none}
+ .b-scene{grid-template-columns:1fr}
+ .tower-stage{height:400px}
+ .a-grid{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+ .floor-rail{display:none}
+ .time-ctl{left:20px;bottom:20px}
+ .tour .t-title{left:20px;bottom:120px;right:20px}
+ .tour .t-back{left:20px;top:88px}
+ .tour .t-price-chip{right:20px;top:88px}
+ .tour .t-next{right:20px;bottom:120px}
+ .tour .t-light{right:20px;bottom:20px;left:20px;justify-content:center}
+ .f-box{padding:34px 22px}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="bar">
+    <a class="brand" href="#"><b>CELESTE<i>·</i>TOWERS</b><small>резиденции у реки</small></a>
+    <nav>
+      <a href="#building">Выбрать этаж</a>
+      <a href="#about">О проекте</a>
+      <a href="#req">Контакты</a>
+    </nav>
+    <a class="hcta" href="#req">Запись на просмотр</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sky"></div>
+  <div class="sky-night"></div>
+  <div class="dim"></div>
+  <div class="inner">
+    <span class="kicker">Резиденции у реки</span>
+    <h1>Жизнь <i>на высоте</i></h1>
+    <p>33-этажная башня на набережной: панорамные окна во всю стену, приватный паркинг и река в пяти минутах пешком.</p>
+    <a class="btn gold" href="#building">Исследовать здание</a>
+  </div>
+  <div class="floor-rail" id="railHero"></div>
+  <div class="time-ctl">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <input type="range" id="timeRange" min="0" max="1439" value="1278">
+    <b id="timeLabel">21:18</b>
+    <small id="timeMode">Вечер</small>
+  </div>
+  <div class="scroll-hint">Прокрутите</div>
+</section>
+
+<!-- ЗДАНИЕ -->
+<section class="building-sec" id="building">
+  <div class="b-head">
+    <small>3D-подъём по башне</small>
+    <h2>Выберите свой этаж</h2>
+    <p>Потяните башню мышью или выберите этаж справа — и откройте планировки с ценами.</p>
+  </div>
+  <div class="b-scene">
+    <div class="floor-panel" id="floorPanel"></div>
+    <div class="tower-zone" id="towerZone">
+      <div class="t-hint">Потяните башню ↑↓</div>
+      <div class="tower-stage"><div class="tower" id="tower"></div></div>
+      <div class="t-floor-label" id="tLabel">28</div>
+      <div class="floor-count" id="rail2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ТУР ПО КВАРТИРЕ -->
+<section class="tour" id="tour">
+  <div class="t-bg" id="tourBg"></div>
+  <div class="t-shade"></div>
+  <div class="t-back"><button class="btn line" onclick="closeTour()">← Вернуться к этажам</button></div>
+  <div class="t-room-nav" id="roomNav"></div>
+  <div class="t-price-chip" id="tourChip"></div>
+  <div class="t-title" id="tourTitle"></div>
+  <div class="t-next"><button class="btn gold" onclick="document.getElementById('req').scrollIntoView()">Забронировать просмотр</button></div>
+  <div class="t-light">
+    <small>Свет</small>
+    <input type="range" id="lightRange" min="0" max="100" value="100">
+    <b id="lightVal">100%</b>
+  </div>
+</section>
+
+<!-- О ПРОЕКТЕ -->
+<section class="about-sec" id="about">
+  <div class="wrap a-grid">
+    <img class="rv" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80" alt="Башня CELESTE">
+    <div class="rv">
+      <small>О проекте</small>
+      <h2>Архитектура, которой<br>не страшно стареть</h2>
+      <p>Монолитные башни с волнообразными балконами, авторская архитектура освещения и бульвар вдоль воды. Двор без машин, лобби с консьержем 24/7 и панели последнего поколения.</p>
+      <div class="a-facts">
+        <div class="a-fact"><b>33</b><small>этажа</small></div>
+        <div class="a-fact"><b>216</b><small>квартир</small></div>
+        <div class="a-fact"><b>68–185 м²</b><small>площади</small></div>
+        <div class="a-fact"><b>2028</b><small>сдача первой очереди</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМА -->
+<section class="form-sec" id="req">
+  <div class="wrap">
+    <div class="f-box">
+      <h2>Запись на просмотр</h2>
+      <p>Оставьте заявку — менеджер подберёт удобное время и покажет виды вживую</p>
+      <form onsubmit="return sendReq(event)">
+        <div class="fgrid">
+          <div class="field"><label>Имя</label><input id="rName" required placeholder="Ваше имя"></div>
+          <div class="field"><label>Телефон</label><input id="rPhone" required type="tel" placeholder="+7 (___) ___-__-__"></div>
+          <div class="field"><label>Интересующий этаж</label><select id="rFloor"></select></div>
+          <div class="field"><label>Бюджет</label><select id="rBudget"><option>от 12 до 20 млн ₽</option><option>от 20 до 40 млн ₽</option><option>от 40 млн ₽</option><option>пока изучаю</option></select></div>
+          <button class="btn gold" type="submit">Отправить заявку</button>
+        </div>
+        <div class="fok" id="reqOk">Заявка принята! Менеджер перезвонит в течение часа. Это демо — данные никуда не уходят.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 CELESTE TOWERS · Демоверсия интерактивной презентации ЖК от NETLINE</div>
+    <a class="back" href="https://netline26.github.io/">← на сайт NETLINE</a>
+    <div class="demo-note">Вымышленный проект. Демонстрация возможностей.</div>
+  </div>
+</footer>
+
+<script>
+/* ============ данные ============ */
+const FLOORS = [];
+(function(){
+  const seed=(i,j,k)=>{const x=Math.sin(i*97.13+j*31.7+k)*10000;return x-Math.floor(x)};
+  for(let f=22;f<=33;f++){
+    const cnt=4+Math.floor(seed(f,1,2)*2); // 4-5 квартир
+    const list=[];
+    let no=100+f*10;
+    for(let k=0;k<cnt;k++){
+      const area=Math.round((62+seed(f,k,3)*123)*10)/10;
+      const status=seed(f,k,7)<.18?"sold":(seed(f,k,8)<.2?"hold":"free");
+      let price=Math.round(area*(135+seed(f,k,9)*120)*1000);
+      if(status==="sold")price=0;
+      list.push({no:no+k,area,status,price});
+    }
+    FLOORS.push({f,list});
+  }
+})();
+const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+
+/* ============ время суток на hero ============ */
+const tr=document.getElementById("timeRange");
+function updTime(){
+  const m=+tr.value,h=Math.floor(m/60),mi=m%60;
+  document.getElementById("timeLabel").textContent=String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");
+  document.getElementById("timeMode").textContent = h<6?"Ночь":h<11?"Утро":h<17?"День":h<21?"Вечер":"Ночь";
+  // ночь вокруг 22-05, день днём
+  let nightK;
+  if(h>=8&&h<17)nightK=0;else if(h>=19||h<5)nightK=1;else nightK=(h-17)/2;
+  document.querySelector(".hero .sky-night").style.opacity=nightK.toFixed(2);
+  document.querySelector(".hero .sky").style.filter=`brightness(${1-nightK*.35}) saturate(${1+nightK*.1})`;
+}
+tr.addEventListener("input",updTime);updTime();
+
+/* ============ вертикальные рельсы этажей ============ */
+let curFloor=28;
+function drawRails(){
+  const mk=el=>{el.innerHTML=FLOORS.map(o=>`<span class="${o.f===curFloor?"cur":""}" onclick="goFloor(${o.f},true)">${o.f}</span>`).join("")};
+  mk(document.getElementById("railHero"));mk(document.getElementById("rail2"));
+}
+function goFloor(f,scroll){
+  curFloor=f;drawRails();drawTower();drawPanel();
+  if(scroll)document.getElementById("building").scrollIntoView({behavior:"smooth"});
+}
+
+/* ============ 3D-башня ============ */
+const towerEl=document.getElementById("tower");
+function drawTower(){
+  const n=FLOORS.length;
+  towerEl.innerHTML=FLOORS.map((o,i)=>`<div class="tfloor ${o.f===curFloor?"sel":""}" data-f="${o.f}" onclick="goFloor(${o.f})"><span style="opacity:.75;font-size:10px;color:#cfd6e4;padding:0 8px;line-height:19px">${o.f}</span></div>`).join("");
+  const selIdx=curFloor-22;
+  // плавный "подъём": выбранный этаж по центру сцены
+  towerEl.style.transform=`translateY(${(Math.floor(n/2)-selIdx)*22}px) rotateX(-72deg)`;
+  document.getElementById("tLabel").textContent=curFloor;
+}
+/* drag по вертикали */
+(function(){
+  const zone=document.getElementById("towerZone");
+  let startY=0,startFloor=curFloor,dragging=false;
+  const start=e=>{dragging=true;startY=(e.touches?e.touches[0].clientY:e.clientY);startFloor=curFloor;towerEl.style.transition="none"};
+  const move=e=>{
+    if(!dragging)return;
+    const y=(e.touches?e.touches[0].clientY:e.clientY);
+    const d=Math.round((startY-y)/34);
+    const nf=Math.max(22,Math.min(33,startFloor+d));
+    if(nf!==curFloor)goFloor(nf);
+    e.preventDefault();
+  };
+  const end=()=>{dragging=false;towerEl.style.transition="transform .15s linear"};
+  zone.addEventListener("mousedown",start);zone.addEventListener("mousemove",move);document.addEventListener("mouseup",end);
+  zone.addEventListener("touchstart",start,{passive:true});zone.addEventListener("touchmove",move,{passive:false});zone.addEventListener("touchend",end);
+})();
+
+/* ============ панель этажа ============ */
+let curFlat=null;
+function drawPanel(){
+  const o=FLOORS.find(x=>x.f===curFloor);
+  const free=o.list.filter(f=>f.status==="free").length;
+  document.getElementById("floorPanel").innerHTML=`
+   <div class="fp-head"><h3>Этаж ${o.f}</h3><small>${o.list.length} квартир · ${free} свободно</small></div>
+   <div class="fp-meta"><span>Площади: <b>68–185 м²</b></span><span>Цены: <b>от ${fmt(Math.min(...o.list.filter(f=>f.status!=="sold").map(f=>f.price)))}</b></span></div>
+   <div class="flats">
+   ${o.list.map(fl=>`
+    <div class="flat ${fl.status==="sold"?"sold":""} ${curFlat&&curFlat.f===o.f&&curFlat.no===fl.no?"sel":""}" ${fl.status!=="sold"?`onclick="pickFlat(${o.f},${fl.no})"`:""}>
+      <span class="no">№${fl.no}</span>
+      <span class="area">${fl.area} м² · ${fl.area>110?"4-комн":fl.area>80?"3-комн":fl.area>60?"2-комн":"студия"} · ${fl.area>110?"4 окна":fl.area>80?"3 окна":"2 окна"}</span>
+      <span class="price">${fl.status==="sold"?"продана":fmt(fl.price)}</span>
+      <span class="st ${fl.status}">${fl.status==="free"?"свободна":fl.status==="hold"?"бронь":"продана"}</span>
+    </div>`).join("")}
+   </div>
+   <div class="fp-actions">
+     <button class="btn line" onclick="goFloor(${curFloor-1<22?22:curFloor-1})" ${curFloor<=22?"style='opacity:.3;pointer-events:none'":""}>← Этаж ниже</button>
+     <button class="btn line" onclick="goFloor(${curFloor+1>33?33:curFloor+1})" ${curFloor>=33?"style='opacity:.3;pointer-events:none'":""}>Этаж выше →</button>
+   </div>`;
+}
+function pickFlat(f,no){
+  curFlat={f,no};
+  drawPanel();
+  const fl=FLOORS.find(x=>x.f===f).list.find(x=>x.no===no);
+  openTour(f,no,fl);
+}
+
+/* ============ тур по квартире ============ */
+const ROOMS=[
+ ["Гостиная","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=80","Панорамная гостиная с окном в пол 4,2 м","Тёплый дуб, камень и приглушённый свет. Зона отдыха у окна с видом на реку — вечер тут не требует телевизора.",[[45,62,"Спальня"],[82,40,"Терраса"]]],
+ ["Кухня","https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=80","Кухня-столовая с островом","Матовая столешница под камень, встроенная техника и остров на 4 персоны. Скрытая подсветка по контуру потолка.",[[30,66,"Гостиная"],[78,36,"Спальня"]]],
+ ["Спальня","https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=80","Мастер-спальня с видом на реку","Тёплое дерево у изголовья, гардеробная рядом и окно во всю стену. Рассвет виден, не вставая с кровати.",[[24,52,"Кухня"],[72,34,"Ванная"]]],
+ ["Ванная","https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=80","Санузел с мрамором","Крупноформатный мрамор, тёплый пол и ливневый душ за стеклом. Ниша для банных принадлежностей со скрытой подсветкой.",[[40,58,"Спальня"]]],
+ ["Гардеробная","https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1400&q=80","Гардеробная 12 м²","Двусторонние секции, остров для аксессуаров и мягкий свет по полкам. Выход — сразу в спальню.",[[35,55,"Спальня"]]],
+ ["Терраса","https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80","Терраса с видом на закат","22 м² открытой террасы: утренний кофе у перил и закат над рекой. Вывод воды и розетки уже заложены.",[[28,50,"Гостиная"]]]
+];
+let curRoom=0, curFlatInfo=null;
+function openTour(f,no,fl){
+  curFlatInfo=fl;
+  document.getElementById("tour").classList.add("on");
+  document.getElementById("tour").scrollIntoView({behavior:"smooth"});
+  document.getElementById("tourChip").innerHTML=`<b>${fmt(fl.price)}</b><small>№${no} · ${fl.area} м² · этаж ${f}</small>`;
+  drawRoom(0);
+}
+function drawRoom(i){
+  curRoom=i;
+  const r=ROOMS[i];
+  const bg=document.getElementById("tourBg");
+  bg.style.opacity=0;
+  setTimeout(()=>{bg.style.backgroundImage=`url('${r[1]}')`;bg.style.opacity=1},180);
+  document.getElementById("roomNav").innerHTML=ROOMS.map((x,k)=>`<button class="room-tab ${k===i?"on":""}" onclick="drawRoom(${k})">${x[0]}</button>`).join("");
+  document.getElementById("tourTitle").innerHTML=`<small>Квартира №${curFlatInfo.no} · ${curFlatInfo.area} м²</small><h3>${r[2]}</h3><p>${r[3]}</p>`;
+  // пины переходов
+  document.querySelectorAll(".pin").forEach(p=>p.remove());
+  const tour=document.getElementById("tour");
+  r[4].forEach(p=>{
+    const b=document.createElement("button");
+    b.className="pin";b.style.left=p[0]+"%";b.style.top=p[1]+"%";
+    b.innerHTML=`<i>→</i> ${p[2]}`;
+    b.onclick=()=>{const k=ROOMS.findIndex(x=>x[0]===p[2]);if(k>=0)drawRoom(k)};
+    tour.appendChild(b);
+  });
+}
+function closeTour(){
+  document.getElementById("tour").classList.remove("on");
+  document.getElementById("building").scrollIntoView({behavior:"smooth"});
+}
+const lr=document.getElementById("lightRange");
+lr.addEventListener("input",()=>{
+  const v=+lr.value;
+  document.getElementById("lightVal").textContent=v+"%";
+  document.getElementById("tourBg").style.filter=`brightness(${.35+v/100*.75}) saturate(${.7+v/100*.4})`;
+});
+
+/* ============ форма ============ */
+const rSel=document.getElementById("rFloor");
+rSel.innerHTML=FLOORS.map(o=>`<option>Этаж ${o.f} — от ${fmt(Math.min(...o.list.filter(f=>f.status!=="sold").map(f=>f.price)))}</option>`).join("");
+function sendReq(e){
+  e.preventDefault();
+  const p=document.getElementById("rPhone").value.replace(/\D/g,"");
+  if(p.length<10){document.getElementById("rPhone").style.borderColor="#e08585";return false}
+  document.getElementById("reqOk").style.display="block";e.target.reset();
+  return false;
+}
+
+/* ============ reveal + header ============ */
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("show")),{threshold:.2});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>document.getElementById("hdr").classList.toggle("solid",scrollY>40));
+
+drawRails();drawTower();drawPanel();
+</script>
+</body>
+</html>
